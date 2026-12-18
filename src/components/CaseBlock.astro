@@ -1,0 +1,16 @@
+---
+import Figure from './Figure.astro';
+import {renderText,videoEmbed,type Block} from '../lib/content';
+interface Props {block: Block; id?: string}
+const {block:b,id}=Astro.props;
+const video=videoEmbed(b.url);
+---
+{b._block==='section' && <h2 id={id} class="section-heading">{b.title}</h2>}
+{b._block==='text' && <section class="copy-block">{b.title && <h3>{b.title}</h3>}<div class="prose" set:html={renderText(b.text)}/></section>}
+{b._block==='image' && <Figure visual={b.visual}/>}
+{b._block==='comparison' && <section class="comparison">{b.title && <h3>{b.title}</h3>}<div class="pair"><div><Figure visual={b.before} fallback="Before"/><span class="image-label">Before</span></div><div><Figure visual={b.after} fallback="After"/><span class="image-label">After</span></div></div>{b.caption && <p class="caption">{b.caption}</p>}</section>}
+{b._block==='image_text' && <section class:list={['image-text', b.side==='right'&&'image-right']}><Figure visual={b.visual}/><div>{b.title && <h3>{b.title}</h3>}<div class="prose" set:html={renderText(b.text)}/></div></section>}
+{b._block==='gallery' && <section class="gallery-block">{b.title && <h3>{b.title}</h3>}<div class="gallery" style={'--columns:'+Math.min(b.visuals?.length||1,4)}>{b.visuals?.map(v=><Figure visual={v}/>)}</div>{b.caption && <p class="caption">{b.caption}</p>}</section>}
+{b._block==='columns' && <section class="columns">{b.items?.map(item=><div>{item.title && <h3>{item.title}</h3>}<div class="prose" set:html={renderText(item.text)}/></div>)}</section>}
+{b._block==='metrics' && <section class="metrics">{b.items?.map(item=><div><strong>{item.value}</strong><p>{item.label}</p>{item.text && <div class="prose" set:html={renderText(item.text)}/>}</div>)}</section>}
+{b._block==='video' && video && <figure>{b.title && <h3>{b.title}</h3>}<iframe src={video} title={b.title || 'Project video'} loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>{b.caption && <figcaption>{b.caption}</figcaption>}</figure>}

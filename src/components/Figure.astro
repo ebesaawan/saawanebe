@@ -1,0 +1,7 @@
+---
+import {imageUrl, type Visual} from '../lib/content';
+interface Props { visual?: Visual; fallback?: string; }
+const {visual, fallback='Project image'}=Astro.props;
+const source=imageUrl(visual);
+---
+{source && <figure><img src={source} alt={visual?.alt || fallback} loading="lazy" decoding="async"/>{visual?.caption && <figcaption>{visual.caption}</figcaption>}</figure>}

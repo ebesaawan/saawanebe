@@ -1,0 +1,197 @@
+{
+  "name": "Backlog",
+  "title": "Turning UX into a Growth Strategy",
+  "summary": "How strategic UX decisions transformed a low-rated app into a growth driver with a 4.6 rating and 2× user growth.",
+  "intro": "How I helped transform Backlog’s mobile apps from underperforming tools into a strategic growth channel used by thousands.\n\nOutcome: App Store ratings jumped from 2.5 → 4.6, users grew 2x, mobile signups surged.",
+  "timeline": "",
+  "responsibilities": "",
+  "order": 1,
+  "published": true,
+  "cover": {
+    "image": "",
+    "source": "https://framerusercontent.com/images/lNSv8wcKb50KAyYZRGpmnLTnKPY.png?width=1666&height=1264",
+    "alt": "Backlog project preview",
+    "caption": ""
+  },
+  "sections": [
+    {
+      "_block": "section",
+      "title": "Overview"
+    },
+    {
+      "_block": "image",
+      "visual": {
+        "image": "",
+        "source": "https://framerusercontent.com/images/XR6QkEquLH6IrlarYSbnacxqfQ.png?width=2880&height=1616",
+        "alt": "Home screen of the redesigned Backlog iOS app",
+        "caption": "Home screen of the redesigned Backlog iOS app"
+      }
+    },
+    {
+      "_block": "image",
+      "visual": {
+        "image": "",
+        "source": "https://framerusercontent.com/images/ypQqL5ADPxViYgX0eEMy4t947I.png?width=2880&height=2000",
+        "alt": "Backlog design detail",
+        "caption": ""
+      }
+    },
+    {
+      "_block": "section",
+      "title": "Problem"
+    },
+    {
+      "_block": "text",
+      "title": "Why Mobile Was Broken",
+      "text": "Backlog’s web platform thrived, but its mobile apps lagged behind. With a 2.5-star App Store rating in Japan and low engagement, mobile risked becoming a liability rather than an asset. Core tasks like creating or browsing issues were frustrating.\n\nOur strategic objective was to elevate mobile from a weak point to a growth driver, aligning experience with the web app’s success. We set out with a business goal to grow the users by at least 25%."
+    },
+    {
+      "_block": "image_text",
+      "visual": {
+        "image": "",
+        "source": "https://framerusercontent.com/images/WFh5t7xlI4BpJFomgRAcg0Dyga0.png?width=702&height=604",
+        "alt": "Finding the Right Problems",
+        "caption": "Previous app design on Android and iOS."
+      },
+      "title": "Finding the Right Problems",
+      "text": "I conducted interviews with free and paid users of Backlog to discover users’ pain points. I collected insights from Customer Support team and user behavior data from Mixpanel.\n\nAs I sifted through the research data, these three common themes emerged as problem areas.",
+      "side": "left"
+    },
+    {
+      "_block": "columns",
+      "items": [
+        {
+          "title": "1. Unclear information hierarchy",
+          "text": "Information was not laid out logically and users couldn’t distinguish what’s important."
+        },
+        {
+          "title": "Outdated interface design",
+          "text": "The apps looked visually outdated and weren’t following the mobile platform guidelines."
+        },
+        {
+          "title": "3. Cumbersome task flows",
+          "text": "The user flows were complicated which made the apps hard to use for the users."
+        }
+      ]
+    },
+    {
+      "_block": "section",
+      "title": "Solution"
+    },
+    {
+      "_block": "text",
+      "title": "Designing for Growth",
+      "text": "These insights reframed our challenge: this wasn’t just a design refresh. It was a strategic opportunity to rebuild trust, reduce friction, and reestablish mobile as a first-class experience."
+    },
+    {
+      "_block": "image_text",
+      "visual": {
+        "image": "",
+        "source": "https://framerusercontent.com/images/yAKidTBTIwL728te4KvdgkYOlXU.png?width=1858&height=1548",
+        "alt": "Strategy in Action",
+        "caption": ""
+      },
+      "title": "Strategy in Action",
+      "text": "I approached the redesign as a strategic balancing act: stay consistent across iOS and Android, while respecting each platform’s unique patterns.",
+      "side": "left"
+    },
+    {
+      "_block": "image_text",
+      "visual": {
+        "image": "",
+        "source": "https://framerusercontent.com/images/01kD0EUEpBLk9SGu7PvPyvAoHOY.png?width=1148&height=1146",
+        "alt": "Navigation with Purpose",
+        "caption": ""
+      },
+      "title": "Navigation with Purpose",
+      "text": "I made multiple iterations with the navigation bar and tested them with our users. Eventually, we replaced Home with “My Issues”, which the users felt was more useful to see once they open the app.",
+      "side": "left"
+    },
+    {
+      "_block": "image_text",
+      "visual": {
+        "image": "",
+        "source": "https://framerusercontent.com/images/ZrSUEBz9j0DqDQooXMuZehLMZ94.png?width=1802&height=1486",
+        "alt": "Ergonomic Layout",
+        "caption": ""
+      },
+      "title": "Ergonomic Layout",
+      "text": "I placed popup dialogs, menus and buttons on the lower part of the screen so that the users find it easy to use one hand when using bigger screens.",
+      "side": "left"
+    },
+    {
+      "_block": "image",
+      "visual": {
+        "image": "",
+        "source": "https://framerusercontent.com/images/7GFt7eoBJQfpfdb4J794gEgBww.png?width=2880&height=1718",
+        "alt": "Backlog design detail",
+        "caption": ""
+      }
+    },
+    {
+      "_block": "text",
+      "title": "Simplified Issue Creation",
+      "text": "During user testing, one of the glaring feedback was that creating issue takes time as the users are shown a lot of options that they need to select. I reimagined as a three-step process, surfacing the most common options first. This reduced cognitive load and sped up workflows."
+    },
+    {
+      "_block": "text",
+      "title": "Tabbed Pages",
+      "text": "Instead of overwhelming screens, I split complex data into tabs—clean, focused, and easy to digest."
+    },
+    {
+      "_block": "text",
+      "title": "Scannable Cards",
+      "text": "I redesigned issue cards around what users cared about most, making them scannable at a glance. Applying this system across 50+ components created clarity and scalability."
+    },
+    {
+      "_block": "image",
+      "visual": {
+        "image": "",
+        "source": "https://framerusercontent.com/images/hl41Fr2yxtgeRTss6Gf4uYgriM.png?width=2880&height=1142",
+        "alt": "Backlog design detail",
+        "caption": ""
+      }
+    },
+    {
+      "_block": "image",
+      "visual": {
+        "image": "",
+        "source": "https://framerusercontent.com/images/vnquruWoszVHnBWQRErIPMiW7g.png?width=2880&height=1588",
+        "alt": "Backlog design detail",
+        "caption": ""
+      }
+    },
+    {
+      "_block": "section",
+      "title": "Results"
+    },
+    {
+      "_block": "text",
+      "title": "Results & Impact",
+      "text": "The results spoke for themselves:\n\n- ⭐ App Store ratings in Japan jumped from 2.5 → 4.6\n- 📈 User base doubled after launch\n- 📝 Mobile signups surged, proving the app was no longer a liability but a growth driver\n\nThe redesign didn’t just improve usability—it shifted perception of the product, showing users that Backlog was investing in their mobile experience."
+    },
+    {
+      "_block": "image",
+      "visual": {
+        "image": "",
+        "source": "https://framerusercontent.com/images/pQZ3wud8D4w9wnEbbtdgMtwdrU.png?width=2040&height=1044",
+        "alt": "Backlog design detail",
+        "caption": ""
+      }
+    },
+    {
+      "_block": "section",
+      "title": "Learnings"
+    },
+    {
+      "_block": "text",
+      "title": "Key Strategic Takeaways",
+      "text": "Design is strategy: UX isn’t just aesthetics—it’s a lever for growth, retention, and trust.\n\nEvidence beats assumption: Research uncovered the real problems, not just surface complaints.\n\nConsistency with flexibility: Respecting platform norms while maintaining brand coherence built user trust.\n\nSmall wins, big impact: Navigation tweaks, ergonomic layouts, and information hierarchy drove outsized results."
+    },
+    {
+      "_block": "text",
+      "title": "",
+      "text": "This project taught me how deeply design decisions can influence business outcomes. For me, it’s a reminder that great UX is not just about pixels—it’s about people and growth."
+    }
+  ]
+}

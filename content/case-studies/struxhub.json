@@ -1,0 +1,154 @@
+{
+  "name": "Struxhub",
+  "title": "Authentication Using QR Codes",
+  "summary": "How I designed a QR-based badge system for jobsite worker authentication.",
+  "intro": "Struxhub is a construction logistics tool that aims to be the go-to app for field construction.\n\nI led end-to-end UX/UI for a role-based QR badge system piloted with Truebeck Construction. We cut on-site authentication time by 35% with a QR-based badge system.",
+  "timeline": "2023",
+  "responsibilities": "User experience, User interface design, Design systems, User testing and Prototyping",
+  "order": 3,
+  "published": true,
+  "cover": {
+    "image": "",
+    "source": "https://framerusercontent.com/images/RXIHIN7bsXaZOenXoOfPVme0lE.png?width=2338&height=2455",
+    "alt": "Struxhub project preview",
+    "caption": ""
+  },
+  "sections": [
+    {
+      "_block": "section",
+      "title": "Overview"
+    },
+    {
+      "_block": "image",
+      "visual": {
+        "image": "",
+        "source": "https://framerusercontent.com/images/0y2ArSdT1nXDIcQiK2mGgmyro.png?width=2878&height=1556",
+        "alt": "Badges table under Settings in web app and mobile app",
+        "caption": "Badges table under Settings in web app and mobile app"
+      }
+    },
+    {
+      "_block": "section",
+      "title": "Problem"
+    },
+    {
+      "_block": "text",
+      "title": "Enterprise customers needed faster, compliant worker verification—time, equipment, and certifications.",
+      "text": "One of Struxhub’s biggest customers, Truebeck Construction, wanted an easier way to track the time spent by workers commuting to the construction site. Along with this, they wanted to keep track of equipment usage as well as authenticate certifications by workers on their construction sites. Struxhub team came up with the idea of using QR codes due to its fast readability and greater storage capacity. Also, its adoption rate is steadily increasing."
+    },
+    {
+      "_block": "gallery",
+      "visuals": [
+        {
+          "image": "",
+          "source": "https://framerusercontent.com/images/fC1loEhmlCVZovNvzWfYIVJNhM.png?width=3286&height=1854",
+          "alt": "Brainstorming with the product manager and the backend developer",
+          "caption": ""
+        },
+        {
+          "image": "",
+          "source": "https://framerusercontent.com/images/q82rW4waDIhehr9969ti8hVsI.png?width=3802&height=2652",
+          "alt": "Brainstorming with the product manager and the backend developer",
+          "caption": ""
+        }
+      ],
+      "caption": "Brainstorming with the product manager and the backend developer"
+    },
+    {
+      "_block": "section",
+      "title": "Solution"
+    },
+    {
+      "_block": "text",
+      "title": "Research",
+      "text": "We had numerous calls with our customers to understand the pain points and gained new insights into how they want to use authentication on their job sites.\n\nI collaborated with the PM and backend to understand the structure as a team. We came up with three different roles that come into play in the system. They are as follows:"
+    },
+    {
+      "_block": "columns",
+      "items": [
+        {
+          "title": "1. Admin",
+          "text": "Creates badges and assigns badge masters and members."
+        },
+        {
+          "title": "2. Badge Master",
+          "text": "Members with this privilege can scan QR codes using their device with Struxhub app installed."
+        },
+        {
+          "title": "3. Member",
+          "text": "Users with Struxhub account that have QR code associated with their profile."
+        }
+      ]
+    },
+    {
+      "_block": "image",
+      "visual": {
+        "image": "",
+        "source": "https://framerusercontent.com/images/7lMK8seVO1ROoz9D1eJDye7xCkk.gif?width=660&height=330",
+        "alt": "A badge is a digital marker granted to specific users. Those users can be verified for owning a badge by scanning the QR codes associated with their profiles.",
+        "caption": "A badge is a digital marker granted to specific users. Those users can be verified for owning a badge by scanning the QR codes associated with their profiles."
+      }
+    },
+    {
+      "_block": "image_text",
+      "visual": {
+        "image": "",
+        "source": "https://framerusercontent.com/images/yNJF5dHNsix4Enzbfgr1cwgGy8.png?width=2880&height=1794",
+        "alt": "Creating and editing badges in Settings",
+        "caption": ""
+      },
+      "title": "Creating and editing badges in Settings",
+      "text": "Before the users can be authenticated, creating the badges is the first step. We decided to have a separate Badges section in Settings where the admin can create new badges as well as edit the existing ones.\n\nThe admin can add badge masters and assign users to the badges. He can group badges to keep them organized.",
+      "side": "left"
+    },
+    {
+      "_block": "text",
+      "title": "Assigning a badge from user profile",
+      "text": "Admin can also assign a badge in the User Directory when he’s editing a user. This helps them to easily assign badges when they add new users. It also serves as an alternative way to assign users badges instead of going to the Badges section."
+    },
+    {
+      "_block": "text",
+      "title": "Using the member’s QR code to authenticate badges",
+      "text": "I worked on wireframes to come up with the user flow on how to authenticate a member. We put the member’s QR code in the side bar for easy access. A badge master can access the badges table when he taps ‘Scan QR Codes’.\n\nWe conducted user testing and determined that the users find it easy when the first scan authenticates the user to get into a bus or jobsite while a subsequent scan lets them get off."
+    },
+    {
+      "_block": "gallery",
+      "visuals": [
+        {
+          "image": "",
+          "source": "https://framerusercontent.com/images/8GJ5M8peSEEcMHrqqWrW4oZPg.png?width=390&height=844",
+          "alt": "User flow for authenticating a member",
+          "caption": ""
+        },
+        {
+          "image": "",
+          "source": "https://framerusercontent.com/images/hNDWlRowDXVIsYXm3smGvLRefJc.png?width=390&height=844",
+          "alt": "User flow for authenticating a member",
+          "caption": ""
+        },
+        {
+          "image": "",
+          "source": "https://framerusercontent.com/images/FNIxf9lgz2lkwbTLO5kxrqyMov0.png?width=390&height=844",
+          "alt": "User flow for authenticating a member",
+          "caption": ""
+        },
+        {
+          "image": "",
+          "source": "https://framerusercontent.com/images/MQleASibIEezFqvKG0p6SIILdes.png?width=390&height=844",
+          "alt": "User flow for authenticating a member",
+          "caption": ""
+        }
+      ],
+      "caption": "User flow for authenticating a member"
+    },
+    {
+      "_block": "section",
+      "title": "Results"
+    },
+    {
+      "_block": "text",
+      "title": "",
+      "text": "We got a great response from the pilot project with Truebeck Construction. In the pilot, authentication time dropped 35% and compliance improved."
+    }
+  ]
+}

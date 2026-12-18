@@ -1,0 +1,16 @@
+/* Shared overrides — edit these during the redesign. */
+html { scroll-behavior: smooth; }
+.site-logo { display: contents; color: inherit; }
+a:focus-visible, button:focus-visible, [role="button"]:focus-visible { outline: 2px solid #25a3ff; outline-offset: 5px; }
+nav[data-framer-name="Phone"] { position: relative !important; overflow: visible !important; }
+nav[data-framer-name="Phone"] [data-framer-name="Links"] { display: none !important; }
+nav[data-framer-name="Phone"].menu-open [data-framer-name="Links"] { display: flex !important; opacity: 1 !important; position: absolute !important; top: 100%; left: 0; padding: 20px !important; background: white !important; z-index: 99; box-shadow: 0 8px 20px #0001; }
+nav[data-framer-name="Phone"].menu-open { z-index: 99; }
+nav[data-framer-name="Phone"] [data-framer-name="Icon"] { cursor: pointer; }
+nav[data-framer-name="Phone"].menu-open [data-framer-name="Icon"] > :nth-child(2) { opacity: 0; }
+nav[data-framer-name="Phone"].menu-open [data-framer-name="Icon"] > :first-child { top: 50% !important; transform: rotate(-45deg) !important; }
+nav[data-framer-name="Phone"].menu-open [data-framer-name="Icon"] > :last-child { top: 50% !important; transform: rotate(45deg) !important; }
+.preview-form-note { font: 14px/1.5 sans-serif; color: #555; padding: 8px 0; }
+.preview-form-note a { color: #156fb5; text-decoration: underline; }
+button:disabled { opacity: .55 !important; cursor: not-allowed !important; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

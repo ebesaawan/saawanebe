@@ -1,0 +1,21 @@
+---
+import home from '../../content/home.json';
+import {siteUrl} from '../lib/content';
+import '../styles/site.css';
+interface Props { title:string; description?:string; isHome?:boolean }
+const {title,description,isHome=false}=Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{title}</title>
+{description && <meta name="description" content={description}/>}
+</head>
+<body class={isHome?'home-page':'case-page'}>
+<header class="site-header shell"><a class="wordmark" href={siteUrl('/')} aria-label="Saawan Ebe — Home">{home.name}</a>{!isHome && <nav aria-label="Main navigation"><a href={siteUrl('/')}>Home</a><a href={home.resume} target="_blank" rel="noopener noreferrer">Resume</a></nav>}</header>
+<main class="shell"><slot/></main>
+<footer class="shell site-footer"><a href={siteUrl('/')}>Work</a><a href={siteUrl(home.creative_work || '/play/')}>Play</a><a href={siteUrl('/about/')}>About</a><a href={home.resume} target="_blank" rel="noopener noreferrer">Resume</a><span>© {new Date().getFullYear()} Saawan Ebe</span></footer>
+</body>
+</html>

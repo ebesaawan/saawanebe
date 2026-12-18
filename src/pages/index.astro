@@ -1,0 +1,10 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import home from '../../content/home.json';
+import {projects,renderText,imageUrl,siteUrl} from '../lib/content';
+---
+<SiteLayout title="Saawan Ebe — Product Design" description="Selected product design case studies by Saawan Ebe." isHome>
+  <section class="intro"><div class="prose" set:html={renderText(home.introduction)}/><a class="resume-link" href={home.resume} target="_blank" rel="noopener noreferrer">View Resume ↗</a></section>
+  <section class="work-section"><h2>Work</h2><div class="project-grid">{projects.map(p=><a class="project-card" href={siteUrl('/'+p.slug+'/')}><div class="thumbnail">{imageUrl(p.cover) && <img src={imageUrl(p.cover)} alt={p.cover.alt || p.name} loading="lazy" decoding="async"/>}</div><h3>{p.title}</h3><p>{p.summary}</p></a>)}</div></section>
+  <section class="contact-section"><h2>Contact</h2><a href={home.contact}>Get in touch ↗</a></section>
+</SiteLayout>

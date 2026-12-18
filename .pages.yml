@@ -1,0 +1,294 @@
+media:
+  input: public/uploads
+  output: /uploads
+  categories:
+  - image
+  rename: safe
+content:
+- name: home
+  label: Homepage
+  type: file
+  path: content/home.json
+  format: json
+  fields:
+  - name: name
+    type: string
+    label: Wordmark text
+  - name: introduction
+    type: rich-text
+    label: Introduction
+  - name: resume
+    type: string
+    label: Resume URL
+  - name: contact
+    type: string
+    label: Contact link
+  - name: creative_work
+    type: string
+    label: Creative work link
+- name: case-studies
+  label: Case studies
+  type: collection
+  path: content/case-studies
+  format: json
+  filename:
+    template: '{name}.json'
+    field: create
+  subfolders: false
+  view:
+    primary: name
+    fields:
+    - name
+    - title
+    - order
+    - published
+    sort:
+    - order
+    default:
+      sort: order
+      order: asc
+  fields:
+  - name: name
+    type: string
+    label: Project name
+    required: true
+  - name: title
+    type: string
+    label: Case study title
+    required: true
+  - name: summary
+    type: text
+    label: Homepage description
+    required: true
+  - name: intro
+    type: rich-text
+    label: Case study introduction
+  - name: timeline
+    type: string
+    label: Timeline
+  - name: responsibilities
+    type: text
+    label: Responsibilities
+  - name: order
+    type: number
+    label: Homepage order
+    default: 10
+  - name: published
+    type: boolean
+    label: Published
+    default: false
+  - name: cover
+    type: object
+    label: Homepage thumbnail
+    fields:
+    - name: image
+      type: image
+      label: Upload or select image
+    - name: source
+      type: string
+      label: Existing source URL
+      description: Used only if no uploaded image is selected. Imported images use this during migration.
+    - name: alt
+      type: string
+      label: Alternative text
+    - name: caption
+      type: string
+      label: Caption
+  - name: sections
+    type: block
+    label: Case study sections
+    list:
+      collapsible: true
+    blocks:
+    - name: section
+      label: Section heading / navigation item
+      fields:
+      - name: title
+        type: string
+        label: Heading
+        required: true
+    - name: text
+      label: Rich text
+      fields:
+      - name: title
+        type: string
+        label: Heading
+      - name: text
+        type: rich-text
+        label: Text
+    - name: image
+      label: Full-width image
+      fields:
+      - name: visual
+        type: object
+        label: Image
+        fields:
+        - name: image
+          type: image
+          label: Upload or select image
+        - name: source
+          type: string
+          label: Existing source URL
+          description: Used only if no uploaded image is selected. Imported images use this during migration.
+        - name: alt
+          type: string
+          label: Alternative text
+        - name: caption
+          type: string
+          label: Caption
+    - name: comparison
+      label: Before and after
+      fields:
+      - name: title
+        type: string
+        label: Heading
+      - name: before
+        type: object
+        label: Before
+        fields:
+        - name: image
+          type: image
+          label: Upload or select image
+        - name: source
+          type: string
+          label: Existing source URL
+          description: Used only if no uploaded image is selected. Imported images use this during migration.
+        - name: alt
+          type: string
+          label: Alternative text
+        - name: caption
+          type: string
+          label: Caption
+      - name: after
+        type: object
+        label: After
+        fields:
+        - name: image
+          type: image
+          label: Upload or select image
+        - name: source
+          type: string
+          label: Existing source URL
+          description: Used only if no uploaded image is selected. Imported images use this during migration.
+        - name: alt
+          type: string
+          label: Alternative text
+        - name: caption
+          type: string
+          label: Caption
+      - name: caption
+        type: string
+        label: Caption
+    - name: image_text
+      label: Image with text
+      fields:
+      - name: title
+        type: string
+        label: Heading
+      - name: visual
+        type: object
+        label: Image
+        fields:
+        - name: image
+          type: image
+          label: Upload or select image
+        - name: source
+          type: string
+          label: Existing source URL
+          description: Used only if no uploaded image is selected. Imported images use this during migration.
+        - name: alt
+          type: string
+          label: Alternative text
+        - name: caption
+          type: string
+          label: Caption
+      - name: text
+        type: rich-text
+        label: Text
+      - name: side
+        type: select
+        label: Image position
+        default: left
+        options:
+          values:
+          - label: Left
+            value: left
+          - label: Right
+            value: right
+    - name: gallery
+      label: Image gallery
+      fields:
+      - name: title
+        type: string
+        label: Heading
+      - name: visuals
+        type: object
+        label: Images
+        fields:
+        - name: image
+          type: image
+          label: Upload or select image
+        - name: source
+          type: string
+          label: Existing source URL
+          description: Used only if no uploaded image is selected. Imported images use this during migration.
+        - name: alt
+          type: string
+          label: Alternative text
+        - name: caption
+          type: string
+          label: Caption
+        list: true
+      - name: caption
+        type: string
+        label: Gallery caption
+    - name: columns
+      label: Multi-column text
+      fields:
+      - name: items
+        type: object
+        label: Columns
+        fields:
+        - name: title
+          type: string
+          label: Heading
+        - name: text
+          type: rich-text
+          label: Text
+        list:
+          min: 1
+          max: 4
+    - name: metrics
+      label: Outcome metrics
+      fields:
+      - name: items
+        type: object
+        label: Metrics
+        fields:
+        - name: value
+          type: string
+          label: Value
+          required: true
+        - name: label
+          type: string
+          label: Label
+          required: true
+        - name: text
+          type: rich-text
+          label: Supporting detail
+        list:
+          min: 1
+          max: 4
+    - name: video
+      label: Video prototype
+      fields:
+      - name: title
+        type: string
+        label: Heading
+      - name: url
+        type: string
+        label: Vimeo or YouTube link
+        required: true
+      - name: caption
+        type: string
+        label: Caption

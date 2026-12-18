@@ -1,0 +1,21 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import CaseBlock from '../components/CaseBlock.astro';
+import {projects,anchors,renderText,siteUrl,type Project} from '../lib/content';
+export function getStaticPaths(){return projects.map(project=>({params:{slug:project.slug},props:{project}}));}
+interface Props { project: Project }
+const {project:p}=Astro.props;
+const ids=anchors(p.sections);
+const sections=p.sections.map((block,i)=>({id:ids[i],title:block.title})).filter(b=>b.id);
+---
+<SiteLayout title={p.title+' — Saawan Ebe'} description={p.summary}>
+  <header class="case-intro"><h1>{p.title}</h1><div class="prose" set:html={renderText(p.intro)}/>{(p.timeline||p.responsibilities) && <dl class="metadata">{p.timeline && <div><dt>Timeline</dt><dd>{p.timeline}</dd></div>}{p.responsibilities && <div><dt>Responsibilities</dt><dd>{p.responsibilities}</dd></div>}</dl>}</header>
+  <div class="case-grid"><aside>{sections.length>0 && <nav class="toc" aria-label="Case study sections">{sections.map(s=><a href={'#'+s.id}>{s.title}</a>)}</nav>}</aside><article class="case-content">{p.sections.map((b,i)=><CaseBlock block={b} id={ids[i]}/>)}</article></div>
+  <div class="case-end"><a href={siteUrl('/')}>← Back to work</a></div>
+</SiteLayout>
+<script>
+const links=[...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+const headers=links.map(l=>document.querySelector<HTMLElement>(l.hash)).filter((x):x is HTMLElement=>!!x);
+function update(){let current=headers[0];for(const h of headers){if(h.getBoundingClientRect().top<=120)current=h;else break;}links.forEach(l=>{if(current && l.hash==='#'+current.id)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current');});}
+if(headers.length){window.addEventListener('scroll',update,{passive:true});update();}
+</script>

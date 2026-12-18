@@ -1,0 +1,146 @@
+{
+  "name": "Cacoo",
+  "title": "Simplifying Sharing Functionality",
+  "summary": "How I made the share feature in Cacoo more intuitive and easier to understand.",
+  "intro": "Cacoo is a cloud-based online diagramming tool. It has two components - Dashboard and Editor. The users found it confusing to share the diagrams they created in Cacoo with other people. I worked as a product designer on a team of four people to help solve the UX of sharing.",
+  "timeline": "2020",
+  "responsibilities": "User experience, User interface design and Prototyping",
+  "order": 4,
+  "published": true,
+  "cover": {
+    "image": "",
+    "source": "https://framerusercontent.com/images/puT5P99p8K9tPh16Gxzy9UjsAmg.png?scale-down-to=2048",
+    "alt": "Cacoo project preview",
+    "caption": ""
+  },
+  "sections": [
+    {
+      "_block": "section",
+      "title": "Overview"
+    },
+    {
+      "_block": "image",
+      "visual": {
+        "image": "",
+        "source": "https://framerusercontent.com/images/puT5P99p8K9tPh16Gxzy9UjsAmg.png?scale-down-to=2048",
+        "alt": "Cacoo design detail",
+        "caption": ""
+      }
+    },
+    {
+      "_block": "section",
+      "title": "Problem"
+    },
+    {
+      "_block": "text",
+      "title": "We received feedback consistently from users that “Sharing in Cacoo is confusing”",
+      "text": "In Cacoo, there are two types of sharing - sharing by invitation and sharing with a link. The old design hid the “sharing by invitation” under options which was hard to find. As the lead product designer, I helped pull it out of the options and placed it front and center where the user won’t miss with who the folder is being shared.I worked in a team of four that included two Product managers, a Front-end developer, and a Product designer."
+    },
+    {
+      "_block": "image",
+      "visual": {
+        "image": "",
+        "source": "https://framerusercontent.com/images/1AOJi9iCvX5LacaIdWYKJgpDWVo.png?scale-down-to=2048",
+        "alt": "Cacoo design detail",
+        "caption": ""
+      }
+    },
+    {
+      "_block": "section",
+      "title": "Solution"
+    },
+    {
+      "_block": "text",
+      "title": "We pulled the list of collaborators and placed it on top right corner of the folder along with the “Add” button as shown in the screenshot below.",
+      "text": "As you see from the above “Before” dialog box, the Collaborators option is placed under Options of the folder. The users found it really hard to get to this place. Once they’re here, the Add button isn’t prominent enough for them to notice to add new collaborators."
+    },
+    {
+      "_block": "image",
+      "visual": {
+        "image": "",
+        "source": "https://framerusercontent.com/images/y0WWkwPwExPqEluih6Cp7KdCjIM.png?scale-down-to=2048",
+        "alt": "Cacoo design detail",
+        "caption": ""
+      }
+    },
+    {
+      "_block": "image",
+      "visual": {
+        "image": "",
+        "source": "https://framerusercontent.com/images/4a9eJC0hF7WWHOwuYqkLz9B1oM.png?scale-down-to=2048",
+        "alt": "User flow for adding new collaborators in the Collaborators tab.",
+        "caption": "User flow for adding new collaborators in the Collaborators tab."
+      }
+    },
+    {
+      "_block": "text",
+      "title": "Consolidating separate Private and Shared folders as just Folders with shared functionality helped reduce confusion.",
+      "text": "The previous design separated folders as Private and Shared. In the redesign, we eliminated private folders and made all folders shared. The user can set his diagrams private and access them from ‘Owned by me’ on the side bar."
+    },
+    {
+      "_block": "image",
+      "visual": {
+        "image": "",
+        "source": "https://framerusercontent.com/images/DB7UFL0pMJddflqgc9Tbu8lADw.png?scale-down-to=2048",
+        "alt": "Cacoo design detail",
+        "caption": ""
+      }
+    },
+    {
+      "_block": "image_text",
+      "visual": {
+        "image": "",
+        "source": "https://framerusercontent.com/images/795bQAYRzu6Ve13uXvFAwx2HLk.png?scale-down-to=1024",
+        "alt": "We introduced a contextual menu for options.",
+        "caption": ""
+      },
+      "title": "We introduced a contextual menu for options.",
+      "text": "Since we replaced the options dialog with Collaborators, we introduced a contextual menu for the user to make changes to the folders.",
+      "side": "left"
+    },
+    {
+      "_block": "text",
+      "title": "Part II includes the share dialog inside the Cacoo Editor.",
+      "text": "Users can send invites to others to view or edit a diagram from the Cacoo Editor. They can also generate links to share the diagram here. The invitation experience is similar to the one on folder sharing. This applied only to diagrams in “Owned by Me” and Folder sharing takes over if the diagram is moved into a folder that’s shared with others."
+    },
+    {
+      "_block": "image",
+      "visual": {
+        "image": "",
+        "source": "https://framerusercontent.com/images/vj8R9dwJG09XMwTD9O4GmgrEyA.png?scale-down-to=2048",
+        "alt": "Cacoo design detail",
+        "caption": ""
+      }
+    },
+    {
+      "_block": "image",
+      "visual": {
+        "image": "",
+        "source": "https://framerusercontent.com/images/5Ijcjs0TzP4m1UfX66RewfCULw.png?scale-down-to=2048",
+        "alt": "User flow of “Share via link” where the user can make the diagram public and generate image link and embed code.",
+        "caption": "User flow of “Share via link” where the user can make the diagram public and generate image link and embed code."
+      }
+    },
+    {
+      "_block": "image_text",
+      "visual": {
+        "image": "",
+        "source": "https://framerusercontent.com/images/6xuZF6587iKyM5VlKmmGjGKFgg8.png?scale-down-to=1024",
+        "alt": "Reflecting the changes made in Editor on the Dashboard.",
+        "caption": ""
+      },
+      "title": "Reflecting the changes made in Editor on the Dashboard.",
+      "text": "If a single diagram is shared from the Editor, we show the information on the thumbnail of the diagram in the Dashboard so that the user understands that the diagram-level sharing is enabled. In future iteration, we’d like to enable editing this from the dashboard itself.",
+      "side": "left"
+    },
+    {
+      "_block": "section",
+      "title": "Results"
+    },
+    {
+      "_block": "text",
+      "title": "",
+      "text": "After release, the collaborator invites increased which validated that there’s an improvement among users in understanding how sharing works in Cacoo."
+    }
+  ]
+}
