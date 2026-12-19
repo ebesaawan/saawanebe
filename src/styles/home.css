@@ -1,14 +1,14 @@
 /* Homepage design from Figma node 2018:2; case-study layout is independent. */
 @font-face {
-  font-family: 'DM Sans';
-  src: url('../assets/fonts/DMSans_400Regular.ttf') format('truetype');
-  font-weight: 400;
+  font-family: 'TWK Lausanne Pan';
+  src: url('../assets/fonts/TWKLausannePan-300.otf') format('opentype');
+  font-weight: 300;
   font-display: swap;
 }
 @font-face {
-  font-family: 'DM Sans';
-  src: url('../assets/fonts/DMSans_700Bold.ttf') format('truetype');
-  font-weight: 700;
+  font-family: 'TWK Lausanne Pan';
+  src: url('../assets/fonts/TWKLausannePan-500.otf') format('opentype');
+  font-weight: 500;
   font-display: swap;
 }
 .home-page {
@@ -17,7 +17,7 @@
   --fg: #2b2b2b;
   --muted: #686868;
   color: var(--fg);
-  font-family: 'TWK Lausanne Pan', 'DM Sans', Arial, sans-serif;
+  font-family: 'TWK Lausanne Pan', Arial, sans-serif;
   font-weight: 300;
 }
 .home-page .site-header { padding-top: 250px; height: 290px; align-items: flex-start; }
@@ -29,7 +29,7 @@
 .home-page .intro { width: min(100%,639px); margin-top: 72px; font-size: 28px; line-height: 1.6; }
 .home-page .intro .prose p { line-height: 1.6; letter-spacing: normal; margin-bottom: 1.6em; }
 .home-page .intro .prose p:last-child { margin-bottom: 0; }
-.home-page .resume-link { display: inline-flex; align-items: center; gap: 8px; font-size: 18px; line-height: normal; margin-top: 24px; }
+.home-page .resume-link { display: flex; width: fit-content; align-items: center; gap: 8px; font-size: 18px; line-height: normal; margin-top: 24px; }
 .home-page .resume-link img { width: 12px; height: 12px; }
 .home-page .work-section { margin-top: 107px; }
 .home-page .work-section>h2 { font-size: 28px; font-weight: 500; letter-spacing: normal; line-height: 1.6; margin-bottom: 37px; }
