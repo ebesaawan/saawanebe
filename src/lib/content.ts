@@ -1,6 +1,6 @@
 import { marked } from 'marked';
 import sanitizeHtml from 'sanitize-html';
-export type Visual = { image?: string; source?: string; alt?: string; caption?: string };
+export type Visual = { image?: string; secondary_image?: string; source?: string; alt?: string; caption?: string };
 export type Block = {
   _block: string;
   title?: string;
@@ -15,7 +15,7 @@ export type Block = {
   url?: string;
 };
 export type Project = {
-  name: string; title: string; summary: string; intro: string;
+  name: string; title: string; home_title?: string; summary: string; intro: string;
   timeline?: string; responsibilities?: string; order: number; published: boolean;
   cover: Visual; sections: Block[]; slug: string;
 };

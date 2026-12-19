@@ -7,6 +7,6 @@ for(const file of await readdir('content/case-studies')){
  for(const b of p.sections){if(!supported.has(b._block))throw Error(file+' unsupported block '+b._block);if(b._block==='section'&&!b.title)throw Error(file+' missing section title');
  for(const v of [...(b.visuals||[]),b.visual,b.before,b.after].filter(Boolean)){if(!v.image&&!v.source)throw Error(file+' missing image');if(v.image?.startsWith('/uploads/'))await access('public'+v.image);}
  }
- if(p.cover?.image?.startsWith('/uploads/'))await access('public'+p.cover.image);
+ for(const image of [p.cover?.image,p.cover?.secondary_image])if(image?.startsWith('/uploads/'))await access('public'+image);
  console.log(file+': '+p.sections.length+' blocks');
 }

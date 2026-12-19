@@ -1,17 +1,18 @@
 {
   "name": "Backlog",
   "title": "Turning UX into a Growth Strategy",
-  "summary": "How strategic UX decisions transformed a low-rated app into a growth driver with a 4.6 rating and 2× user growth.",
+  "summary": "How strategic UX decisions transformed a low-rated app into a growth driver with a 4.6 rating and 2x user growth in roughly six months.",
   "intro": "How I helped transform Backlog’s mobile apps from underperforming tools into a strategic growth channel used by thousands.\n\nOutcome: App Store ratings jumped from 2.5 → 4.6, users grew 2x, mobile signups surged.",
   "timeline": "",
   "responsibilities": "",
   "order": 1,
   "published": true,
   "cover": {
-    "image": "",
+    "image": "/uploads/home/backlog-left.png",
     "source": "https://framerusercontent.com/images/lNSv8wcKb50KAyYZRGpmnLTnKPY.png?width=1666&height=1264",
     "alt": "Backlog project preview",
-    "caption": ""
+    "caption": "",
+    "secondary_image": "/uploads/home/backlog-right.png"
   },
   "sections": [
     {
@@ -193,5 +194,6 @@
       "title": "",
       "text": "This project taught me how deeply design decisions can influence business outcomes. For me, it’s a reminder that great UX is not just about pixels—it’s about people and growth."
     }
-  ]
+  ],
+  "home_title": "Turning UX into a Growth Strategy"
 }

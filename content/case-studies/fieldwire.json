@@ -1,14 +1,14 @@
 {
   "name": "Fieldwire",
   "title": "Breaking Down Location with Precision",
-  "summary": "My solution for Fieldwire’s location nesting saw a 90% increase in the number of locations created by its customers.",
+  "summary": "My solution for Fieldwire’s location nesting saw a 90% increase in number of locations created by its customers.",
   "intro": "How strategic UX decisions turned a complex workflow into a scalable feature that boosted retention and adoption.\n\nOutcome: 90% increase in locations created and a higher 30-day retention among users who adopted nesting.",
   "timeline": "",
   "responsibilities": "",
   "order": 2,
   "published": true,
   "cover": {
-    "image": "",
+    "image": "/uploads/home/fieldwire.png",
     "source": "https://framerusercontent.com/images/fDUZxBrWkxXtDKVS2f79in6jUU.png?width=4096&height=3074",
     "alt": "Fieldwire project preview",
     "caption": ""
@@ -170,5 +170,6 @@
       "title": "In one year, Fieldwire has seen a 90% increase in locations created.",
       "text": "Users who interact with Location nesting have a much higher 30-day retention rate than users who do not. It shows a high engagement and value from the feature. 88% of the customers were able to successfully import locations which shows that the instructions were easy to comprehend."
     }
-  ]
+  ],
+  "home_title": "Breaking down location with precision"
 }

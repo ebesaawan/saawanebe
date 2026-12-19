@@ -1,14 +1,14 @@
 {
   "name": "Struxhub",
   "title": "Authentication Using QR Codes",
-  "summary": "How I designed a QR-based badge system for jobsite worker authentication.",
+  "summary": "Learn about how I designed an app, at Struxhub, to let companies track time of job site workers using QR codes assigned to them.",
   "intro": "Struxhub is a construction logistics tool that aims to be the go-to app for field construction.\n\nI led end-to-end UX/UI for a role-based QR badge system piloted with Truebeck Construction. We cut on-site authentication time by 35% with a QR-based badge system.",
   "timeline": "2023",
   "responsibilities": "User experience, User interface design, Design systems, User testing and Prototyping",
   "order": 3,
   "published": true,
   "cover": {
-    "image": "",
+    "image": "/uploads/home/struxhub.png",
     "source": "https://framerusercontent.com/images/RXIHIN7bsXaZOenXoOfPVme0lE.png?width=2338&height=2455",
     "alt": "Struxhub project preview",
     "caption": ""
@@ -150,5 +150,6 @@
       "title": "",
       "text": "We got a great response from the pilot project with Truebeck Construction. In the pilot, authentication time dropped 35% and compliance improved."
     }
-  ]
+  ],
+  "home_title": "Authentication using QR codes"
 }

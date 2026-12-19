@@ -23,6 +23,9 @@ content:
   - name: contact
     type: string
     label: Contact link
+  - name: linkedin
+    type: string
+    label: LinkedIn profile URL
   - name: creative_work
     type: string
     label: Creative work link
@@ -56,6 +59,9 @@ content:
     type: string
     label: Case study title
     required: true
+  - name: home_title
+    type: string
+    label: Homepage project title (optional)
   - name: summary
     type: text
     label: Homepage description
@@ -84,6 +90,9 @@ content:
     - name: image
       type: image
       label: Upload or select image
+    - name: secondary_image
+      type: image
+      label: Second thumbnail image (optional)
     - name: source
       type: string
       label: Existing source URL

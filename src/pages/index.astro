@@ -2,9 +2,28 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import home from '../../content/home.json';
 import {projects,renderText,imageUrl,siteUrl} from '../lib/content';
+import '../styles/home.css';
 ---
 <SiteLayout title="Saawan Ebe — Product Design" description="Selected product design case studies by Saawan Ebe." isHome>
-  <section class="intro"><div class="prose" set:html={renderText(home.introduction)}/><a class="resume-link" href={home.resume} target="_blank" rel="noopener noreferrer">View Resume ↗</a></section>
-  <section class="work-section"><h2>Work</h2><div class="project-grid">{projects.map(p=><a class="project-card" href={siteUrl('/'+p.slug+'/')}><div class="thumbnail">{imageUrl(p.cover) && <img src={imageUrl(p.cover)} alt={p.cover.alt || p.name} loading="lazy" decoding="async"/>}</div><h3>{p.title}</h3><p>{p.summary}</p></a>)}</div></section>
-  <section class="contact-section"><h2>Contact</h2><a href={home.contact}>Get in touch ↗</a></section>
+  <section class="intro" aria-label="Introduction">
+    <div class="prose" set:html={renderText(home.introduction)}/>
+    <a class="resume-link" href={home.resume} target="_blank" rel="noopener noreferrer">View Resume <img src={siteUrl('/uploads/home/external-arrow.svg')} width="12" height="12" alt=""/></a>
+  </section>
+  <section class="work-section" aria-labelledby="work-title">
+    <h2 id="work-title">Work</h2>
+    <div class="project-grid">
+      {projects.map(p=><a class="project-card" href={siteUrl('/'+p.slug+'/')}>
+        <div class:list={['thumbnail',`thumbnail--${p.slug}`,{'thumbnail--pair':p.cover.secondary_image}]}>
+          {imageUrl(p.cover) && <img src={imageUrl(p.cover)} alt={p.cover.alt || p.name} loading="lazy" decoding="async"/>}
+          {p.cover.secondary_image && <img src={siteUrl(p.cover.secondary_image)} alt="" loading="lazy" decoding="async"/>}
+        </div>
+        <h3>{p.home_title || p.title}</h3>
+        <p>{p.summary}</p>
+      </a>)}
+    </div>
+  </section>
+  <footer class="contact-section" aria-label="Contact">
+    <a href={home.contact}>{home.contact.startsWith('mailto:')?home.contact.replace(/^mailto:/,''):'hello@saawanebe.com'}</a>
+    {home.linkedin ? <a href={home.linkedin} target="_blank" rel="noopener noreferrer">Linkedin</a> : <span>Linkedin</span>}
+  </footer>
 </SiteLayout>

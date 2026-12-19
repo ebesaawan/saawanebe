@@ -1,14 +1,14 @@
 {
   "name": "Cacoo",
   "title": "Simplifying Sharing Functionality",
-  "summary": "How I made the share feature in Cacoo more intuitive and easier to understand.",
+  "summary": "Read about how I made the share feature in Cacoo to be intuitive and easily understandable.",
   "intro": "Cacoo is a cloud-based online diagramming tool. It has two components - Dashboard and Editor. The users found it confusing to share the diagrams they created in Cacoo with other people. I worked as a product designer on a team of four people to help solve the UX of sharing.",
   "timeline": "2020",
   "responsibilities": "User experience, User interface design and Prototyping",
   "order": 4,
   "published": true,
   "cover": {
-    "image": "",
+    "image": "/uploads/home/cacoo.png",
     "source": "https://framerusercontent.com/images/puT5P99p8K9tPh16Gxzy9UjsAmg.png?scale-down-to=2048",
     "alt": "Cacoo project preview",
     "caption": ""
@@ -142,5 +142,6 @@
       "title": "",
       "text": "After release, the collaborator invites increased which validated that there’s an improvement among users in understanding how sharing works in Cacoo."
     }
-  ]
+  ],
+  "home_title": "Simplifying sharing functionality"
 }

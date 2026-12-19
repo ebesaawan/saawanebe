@@ -1,14 +1,14 @@
 {
   "name": "Type Aakriti",
   "title": "A Platform for India’s Diverse Typography",
-  "summary": "How I blended a platform and commerce to raise awareness of the myriad writing systems of Indian languages.",
+  "summary": "See how I blended a platform and commerce to bring awareness about the myriad writing systems of Indian languages.",
   "intro": "India is a diverse country where language, culture and cuisine tend to change every 50 miles. Many Indian languages have their own writing systems. Type Aakriti, which means ‘Shape of Type’ aims to create a platform to share knowledge about Indic Typography.\n\nThis is my thesis project for MFA Design at School of Visual Arts that I presented at the SVA Theatre in New York in 2015.",
   "timeline": "2014 - 2015",
   "responsibilities": "Branding, User experience, User interface design, User testing, Prototyping, Animation, Illustration and Motion graphics",
   "order": 5,
   "published": true,
   "cover": {
-    "image": "",
+    "image": "/uploads/home/type-aakriti.png",
     "source": "https://framerusercontent.com/images/j5V89zTSWtDKwVALNDb4tagVNyM.png?width=1440&height=506",
     "alt": "Type Aakriti project preview",
     "caption": ""
@@ -136,5 +136,6 @@
       "title": "I delivered my pitch to an audience at MFA Design Thesis Forum at SVA Theater in New York in April 2015.",
       "caption": ""
     }
-  ]
+  ],
+  "home_title": "A platform for India’s diverse typography"
 }
