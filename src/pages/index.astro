@@ -15,7 +15,7 @@ const featured = ['backlog','fieldwire','struxhub'].map(slug=>projects.find(p=>p
         <span class="home-wordmark"><img src={siteUrl('/uploads/home/wordmark-saawan.svg')} alt="" width="147.229" height="22.698"/><img src={siteUrl('/uploads/home/wordmark-ebe.svg')} alt="" width="72.2393" height="31.3023"/></span>
       </div>
       <div class="prose" set:html={renderText(home.introduction)}/>
-      <a class="resume-link" href={home.resume} target="_blank" rel="noopener noreferrer">View Resume <span class="resume-arrow" aria-hidden="true" style={`--resume-arrow: url("${siteUrl('/uploads/home/external-arrow.svg')}")`}></span></a>
+      <a class="resume-link" href={home.resume} target="_blank" rel="noopener noreferrer">View Resume</a>
     </section>
     <a class="case-stack" href={siteUrl('/work/')} aria-label="View case studies" aria-controls="case-studies" aria-expanded="false">
       <span class="case-stack__cards" aria-hidden="true">
