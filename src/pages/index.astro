@@ -57,7 +57,7 @@ const featured = ['backlog','fieldwire','struxhub'].map(slug=>projects.find(p=>p
   const stack = stage?.querySelector<HTMLElement>('.case-stack');
   const prose = stage?.querySelector<HTMLElement>('.intro .prose');
   let seen = false;
-  try { seen = sessionStorage.getItem('portfolio-intro-seen-v2') === '1'; } catch {}
+  try { seen = sessionStorage.getItem('portfolio-intro-seen-v3') === '1'; } catch {}
   if (stage && stack && prose && !seen && !location.hash &&
       !matchMedia('(prefers-reduced-motion: reduce)').matches && Element.prototype.animate) {
     try { sessionStorage.setItem('portfolio-intro-seen', '1'); } catch {}
@@ -93,6 +93,34 @@ const featured = ['backlog','fieldwire','struxhub'].map(slug=>projects.find(p=>p
     play(stack,[{opacity:0,translate:'-72px 0'},{opacity:1,translate:'0 0'}],650,slideDelay);
     const links = document.querySelectorAll('.home-page .resume-link, .home-page .contact-section a');
     links.forEach(el=>play(el,[{opacity:0},{opacity:1}],300,slideDelay+420));
+    // Briefly demonstrate the existing fan interaction after landing.
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const fanDelay = slideDelay + 750;
+      const hints = [
+        ['struxhub', 'translate(-50%, -50%) translate(0cqw,-4cqw) rotate(-3.7deg)'],
+        ['fieldwire', 'translate(-50%, -50%) translate(6.8cqw,.8cqw) rotate(10deg)'],
+        ['backlog', 'translate(-50%, -50%) translate(-5.2cqw,3.5cqw) rotate(-9.5deg)']
+      ];
+      for (const [slug, transform] of hints) {
+        const card = stack.querySelector<HTMLElement>('.stack-card--'+slug);
+        if (!card) continue;
+        const resting = getComputedStyle(card).transform;
+        const a = card.animate([
+          {transform:resting,offset:0},
+          {transform,offset:.35,easing:'linear'},
+          {transform,offset:.65},
+          {transform:resting,offset:1}
+        ],{duration:1800,delay:fanDelay,easing:'ease-in-out',fill:'none'});
+        running.push(a);
+      }
+      const label = stack.querySelector('.case-stack__label');
+      if (label) running.push(label.animate([
+        {opacity:0,transform:'translate(-50%,-6px)',offset:0},
+        {opacity:1,transform:'translate(-50%,0)',offset:.25},
+        {opacity:1,transform:'translate(-50%,0)',offset:.75},
+        {opacity:0,transform:'translate(-50%,-6px)',offset:1}
+      ],{duration:1800,delay:fanDelay,fill:'none',easing:'ease-in-out'}));
+    }
     let finished = false;
     const finish = () => {
       if (finished) return;
