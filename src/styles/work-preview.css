@@ -35,7 +35,7 @@
 .home-page .work-section { margin-top: 107px; }
 .home-page .work-section>h2 { font-size: 28px; font-weight: 500; letter-spacing: normal; line-height: 1.6; margin-bottom: 37px; }
 .home-page .project-grid { grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 46px; row-gap: 46px; }
-.home-page .project-card { display: flex; flex-direction: column; min-width: 0; transform-origin: center top; transition: transform 300ms cubic-bezier(.2,.8,.2,1); }
+.home-page .project-card { display: flex; flex-direction: column; min-width: 0; transform-origin: center center; transition: transform 300ms cubic-bezier(.2,.8,.2,1), color 300ms ease; }
 .home-page .thumbnail { display: flex; align-items: center; justify-content: center; aspect-ratio: 475/450; border-radius: 16px; background: #f2f2f2; overflow: hidden; position: relative; container-type: inline-size; transition: opacity 300ms ease, box-shadow 300ms ease; }
 .home-page .thumbnail--backlog { background: #bfe75f; }
 .home-page .thumbnail--fieldwire { background: #62e3ba; }
@@ -57,6 +57,7 @@
   .home-page .project-card:hover { transform: scale(1.03); }
   .home-page .project-card:hover .thumbnail { box-shadow: var(--thumbnail-shadow); }
   .home-page .project-grid:has(.project-card:hover) .project-card:not(:hover) .thumbnail { opacity: .55; }
+  .home-page .project-grid:has(.project-card:hover) .project-card:not(:hover) { color: #c5c5c5; }
 }
 .home-page .project-card:focus-visible { transform: scale(1.03); }
 .home-page .project-card:focus-visible .thumbnail { box-shadow: var(--thumbnail-shadow); }
