@@ -53,20 +53,25 @@ const featured = ['backlog','fieldwire','struxhub'].map(slug=>projects.find(p=>p
 <script>
   import { initPortfolioTransition } from '../lib/portfolio-transition';
   // First-visit entrance; independent of the future handwritten greeting.
+  async function playEntrance() {
+  await document.fonts.load('24px "Didact Gothic"');
+  await document.fonts.ready;
   const stage = document.querySelector<HTMLElement>('.portfolio-stage');
   const stack = stage?.querySelector<HTMLElement>('.case-stack');
   const prose = stage?.querySelector<HTMLElement>('.intro .prose');
   let seen = false;
-  try { seen = sessionStorage.getItem('portfolio-intro-seen-v5') === '1'; } catch {}
+  try { seen = sessionStorage.getItem('portfolio-intro-seen-v6') === '1'; } catch {}
   if (stage && stack && prose && !seen && !location.hash &&
       !matchMedia('(prefers-reduced-motion: reduce)').matches && Element.prototype.animate) {
-    try { sessionStorage.setItem('portfolio-intro-seen-v5', '1'); } catch {}
+    try { sessionStorage.setItem('portfolio-intro-seen-v6', '1'); } catch {}
     const running: Animation[] = [];
     // Measure the real text before animation; never change its wrapping or whitespace.
     const overlay = document.createElement('div');
     overlay.setAttribute('aria-hidden','true');
     overlay.inert = true;
     const previousPosition = prose.style.position;
+    const previousHeight = prose.style.height;
+    prose.style.height = prose.getBoundingClientRect().height + 'px';
     const previousColor = prose.style.color;
     const color = getComputedStyle(prose).color;
     prose.style.position = 'relative';
@@ -138,6 +143,7 @@ const featured = ['backlog','fieldwire','struxhub'].map(slug=>projects.find(p=>p
       running.forEach(a=>a.cancel());
       overlay.remove();
       prose.style.position = previousPosition;
+      prose.style.height = previousHeight;
       prose.style.color = previousColor;
     };
     stack.addEventListener('click',finish,{capture:true,once:true});
@@ -145,5 +151,7 @@ const featured = ['backlog','fieldwire','struxhub'].map(slug=>projects.find(p=>p
     window.addEventListener('pagehide',finish,{once:true});
     Promise.allSettled(running.map(a=>a.finished)).then(finish);
   }
+  }
   initPortfolioTransition();
+  void playEntrance();
 </script>
