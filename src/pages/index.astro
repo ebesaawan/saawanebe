@@ -6,9 +6,12 @@ import '../styles/home.css';
 
 const featured = ['struxhub','fieldwire','backlog'].map(slug=>projects.find(p=>p.slug===slug)).filter(p=>p !== undefined);
 ---
-<SiteLayout title="Saawan Ebe — Product Design" description="Selected product design case studies by Saawan Ebe." isHome>
+<SiteLayout title="Saawan Ebe — Product Design" description="Selected product design case studies by Saawan Ebe." isHome inlineHomeHeader>
   <div class="home-hero">
     <section class="intro" aria-label="Introduction">
+      <a class="wordmark" href={siteUrl('/')} aria-label="Saawan Ebe — Home">
+        <span class="home-wordmark"><img src={siteUrl('/uploads/home/wordmark-saawan.svg')} alt="" width="147.229" height="22.698"/><img src={siteUrl('/uploads/home/wordmark-ebe.svg')} alt="" width="72.2393" height="31.3023"/></span>
+      </a>
       <div class="prose" set:html={renderText(home.introduction)}/>
       <a class="resume-link" href={home.resume} target="_blank" rel="noopener noreferrer">View Resume <img src={siteUrl('/uploads/home/external-arrow.svg')} width="12" height="12" alt=""/></a>
     </section>
