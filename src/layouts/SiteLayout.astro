@@ -11,13 +11,14 @@ const {title,description,isHome=false,inlineHomeHeader=false}=Astro.props;
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>{title}</title>
-<link rel="icon" type="image/svg+xml" href={siteUrl('/favicon-se.svg')}/>
+<link rel="icon" type="image/png" sizes="32x32" href={siteUrl('/favicon-32.png')}/>
+<link rel="apple-touch-icon" sizes="180x180" href={siteUrl('/favicon-180.png')}/>
 {description && <meta name="description" content={description}/>}
 {isHome && inlineHomeHeader && <>
 <style is:inline>html.intro-pending .home-hero, html.intro-pending .contact-section { opacity: 0; }</style>
 <script is:inline>
 try {
-  if (!sessionStorage.getItem('portfolio-intro-seen-v10') && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.documentElement.classList.add('intro-pending');
     setTimeout(() => document.documentElement.classList.remove('intro-pending'), 1800);
   }
