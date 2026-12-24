@@ -130,13 +130,13 @@
   display: flex; flex-direction: column;
   padding-block: 0;
 }
-/* Center the title and complete card grid in the viewport, rather than
-   fixing the title to a viewport-dependent top margin. Reserve the footer's
-   space, but yield the bias on shorter screens to avoid overlap. */
+/* Center the full heading, artwork and captions within the space above
+   the fixed-position contact row. The captions reserve their final height
+   throughout the shared-element transition, so revealing them never shifts
+   the thumbnails after they land. */
 .case-studies-panel::before, .case-studies-panel::after {
   content: ""; flex: 1 1 0px; min-height: 24px;
 }
-.case-studies-panel::before { flex-basis: min(calc(var(--footer-bottom) + var(--footer-height)), max(0px,calc(100svh - 810px))); }
 .case-studies-heading, .case-studies-grid { flex: 0 0 auto;
 }
 .case-studies-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
