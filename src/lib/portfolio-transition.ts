@@ -95,6 +95,7 @@ export function initPortfolioTransition() {
     intro!.style.removeProperty('visibility');
     stack!.style.removeProperty('visibility');
     current = view;
+    if(view === 'home') delete stage!.dataset.hoverSuspended;
     if(view === 'work') close!.focus({preventScroll:true});
     else stack!.focus({preventScroll:true});
   }
@@ -114,6 +115,7 @@ export function initPortfolioTransition() {
       const ghosts = from.map(makeCardGhost);
       const oldIntro = opening ? makeIntroGhost() : null;
       stage!.dataset.animating = 'true';
+      if (opening) stage!.dataset.hoverSuspended = 'true';
       if (!opening) {
         // Remove captions first. The cards remain in place as the ghosts take over.
         heading!.classList.add('is-revealed');
@@ -134,10 +136,15 @@ export function initPortfolioTransition() {
         const end = to.find(c=>c.slug===start.slug);
         if(!end) return Promise.resolve();
         const delay = (opening ? ['backlog','fieldwire','struxhub'] : ['struxhub','fieldwire','backlog']).indexOf(start.slug)*32;
-        return animate(ghosts[i],[
-          {transform:`translate(0px,0px) rotate(${start.rotation}deg) scale(1,1)`,borderRadius:start.radius,boxShadow:start.shadow,opacity:start.opacity},
-          {transform:`translate(${end.cx-start.cx}px,${end.cy-start.cy}px) rotate(${end.rotation}deg) scale(${end.width/start.width},${end.height/start.height})`,borderRadius:end.radius,boxShadow:end.shadow,opacity:end.opacity}
-        ],{duration:660,delay:Math.max(0,delay),easing:spring});
+        // Resize the actual box rather than stretching it. This keeps the
+        // image's object-fit crop and internal geometry identical at handoff.
+        const frame = (card: Card): Keyframe => ({
+          left: `${card.cx-card.width/2}px`, top: `${card.cy-card.height/2}px`,
+          width: `${card.width}px`, height: `${card.height}px`,
+          transform: `rotate(${card.rotation}deg)`,
+          borderRadius:card.radius, boxShadow:card.shadow, opacity:card.opacity
+        });
+        return animate(ghosts[i],[frame(start),frame(end)],{duration:660,delay:Math.max(0,delay),easing:spring});
       });
       if(opening) {
         if(oldIntro) void animate(oldIntro,[{opacity:1},{opacity:0}],{duration:250,delay:95,easing:'ease-out'});
@@ -185,6 +192,11 @@ export function initPortfolioTransition() {
     e.preventDefault(); open();
   });
   close.addEventListener('click',dismiss);
+  // The opening click often leaves the pointer over the last thumbnail.
+  // Do not apply hover styling until the user deliberately moves again.
+  document.addEventListener('pointermove',()=>{
+    if(!busy && current === 'work') delete stage.dataset.hoverSuspended;
+  },{passive:true});
   document.addEventListener('keydown',e=>{if(e.key==='Escape' && desired==='work') dismiss();});
   window.addEventListener('popstate',()=>void transition(location.hash==='#case-studies'?'work':'home'));
   if(location.hash==='#case-studies') void transition('work',true);

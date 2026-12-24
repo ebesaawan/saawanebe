@@ -161,16 +161,16 @@
   transition: opacity 300ms ease, box-shadow 300ms ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  .portfolio-stage:not([data-animating]) .case-study-card:hover {
+  .portfolio-stage:not([data-animating]):not([data-hover-suspended]) .case-study-card:hover {
     transform: scale(1.03);
   }
-  .portfolio-stage:not([data-animating]) .case-study-card:hover .work-thumbnail {
+  .portfolio-stage:not([data-animating]):not([data-hover-suspended]) .case-study-card:hover .work-thumbnail {
     box-shadow: var(--thumbnail-shadow);
   }
-  .portfolio-stage:not([data-animating]) .case-studies-grid:has(.case-study-card:hover) .case-study-card:not(:hover) .work-thumbnail {
+  .portfolio-stage:not([data-animating]):not([data-hover-suspended]) .case-studies-grid:has(.case-study-card:hover) .case-study-card:not(:hover) .work-thumbnail {
     opacity: .55;
   }
-  .portfolio-stage:not([data-animating]) .case-studies-grid:has(.case-study-card:hover) .case-study-card:not(:hover) .case-study-caption {
+  .portfolio-stage:not([data-animating]):not([data-hover-suspended]) .case-studies-grid:has(.case-study-card:hover) .case-study-card:not(:hover) .case-study-caption {
     color: #c5c5c5;
   }
 }
