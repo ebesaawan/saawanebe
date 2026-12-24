@@ -52,5 +52,52 @@ const featured = ['backlog','fieldwire','struxhub'].map(slug=>projects.find(p=>p
 
 <script>
   import { initPortfolioTransition } from '../lib/portfolio-transition';
+  // First-visit entrance; independent of the future handwritten greeting.
+  const stage = document.querySelector<HTMLElement>('.portfolio-stage');
+  const stack = stage?.querySelector<HTMLElement>('.case-stack');
+  const prose = stage?.querySelector<HTMLElement>('.intro .prose');
+  let seen = false;
+  try { seen = sessionStorage.getItem('portfolio-intro-seen') === '1'; } catch {}
+  if (stage && stack && prose && !seen && !location.hash &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches && Element.prototype.animate) {
+    try { sessionStorage.setItem('portfolio-intro-seen', '1'); } catch {}
+    const running: Animation[] = [];
+    const originals: {node: Text; wrapper: HTMLElement}[] = [];
+    const walker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT);
+    const nodes: Text[] = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode as Text);
+    let order = 0;
+    const play = (el: Element, frames: Keyframe[], duration: number, delay: number) => {
+      const a = el.animate(frames, {duration, delay, fill:'both', easing:'cubic-bezier(.2,.75,.25,1)'});
+      running.push(a);
+    };
+    for (const node of nodes) {
+      const wrapper = document.createElement('span');
+      for (const part of node.data.split(/(\s+)/)) {
+        if (!part || /^\s+$/.test(part)) { wrapper.append(part); continue; }
+        const word = document.createElement('span');
+        word.textContent = part;
+        wrapper.append(word);
+        play(word,[{opacity:0},{opacity:1}],220,100+order++*32);
+      }
+      node.replaceWith(wrapper);
+      originals.push({node,wrapper});
+    }
+    const slideDelay = 100 + order*32;
+    play(stack,[{opacity:0,translate:'-72px 0'},{opacity:1,translate:'0 0'}],650,slideDelay);
+    const links = document.querySelectorAll('.home-page .resume-link, .home-page .contact-section a');
+    links.forEach(el=>play(el,[{opacity:0},{opacity:1}],300,slideDelay+420));
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      running.forEach(a=>a.cancel());
+      originals.forEach(({node,wrapper})=>wrapper.replaceWith(node));
+    };
+    stack.addEventListener('click',finish,{capture:true,once:true});
+    document.addEventListener('focusin',finish,{once:true});
+    window.addEventListener('pagehide',finish,{once:true});
+    Promise.allSettled(running.map(a=>a.finished)).then(finish);
+  }
   initPortfolioTransition();
 </script>
