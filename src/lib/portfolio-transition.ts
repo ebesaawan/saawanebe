@@ -95,6 +95,7 @@ export function initPortfolioTransition() {
     intro!.style.removeProperty('visibility');
     stack!.style.removeProperty('visibility');
     current = view;
+    delete stage!.dataset.scrollUp;
     if(view === 'home') delete stage!.dataset.hoverSuspended;
     if(view === 'work') close!.focus({preventScroll:true});
     else stack!.focus({preventScroll:true});
@@ -173,6 +174,18 @@ export function initPortfolioTransition() {
       if (desired !== current) void transition(desired);
     }
   }
+
+  let lastScroll = Math.max(0, window.scrollY);
+  window.addEventListener('scroll', () => {
+    const y = Math.max(0, window.scrollY);
+    if (!compact.matches || current !== 'work' || busy || y <= 0) {
+      delete stage.dataset.scrollUp;
+    } else if (Math.abs(y - lastScroll) >= 3) {
+      if (y < lastScroll) stage.dataset.scrollUp = 'true';
+      else delete stage.dataset.scrollUp;
+    }
+    lastScroll = y;
+  }, {passive:true});
 
   function open() {
     if (desired === 'work') return;
