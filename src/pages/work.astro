@@ -1,0 +1,25 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import home from '../../content/home.json';
+import {projects,renderText,imageUrl,siteUrl} from '../lib/content';
+import '../styles/work-preview.css';
+---
+<SiteLayout title="Work — Saawan Ebe" description="Selected product design case studies by Saawan Ebe." isHome>
+  <section class="work-section" aria-labelledby="work-title">
+    <h2 id="work-title">Work</h2>
+    <div class="project-grid">
+      {projects.map(p=><a class="project-card" href={siteUrl('/'+p.slug+'/')}>
+        <div class:list={['thumbnail',`thumbnail--${p.slug}`,{'thumbnail--pair':p.cover.secondary_image}]}>
+          {imageUrl(p.cover) && <img src={imageUrl(p.cover)} alt={p.cover.alt || p.name} loading="lazy" decoding="async"/>}
+          {p.cover.secondary_image && <img src={siteUrl(p.cover.secondary_image)} alt="" loading="lazy" decoding="async"/>}
+        </div>
+        <h3>{p.home_title || p.title}</h3>
+        <p>{p.summary}</p>
+      </a>)}
+    </div>
+  </section>
+  <footer class="contact-section" aria-label="Contact">
+    <a href={home.contact}>{home.contact.startsWith('mailto:')?home.contact.replace(/^mailto:/,''):'hello@saawanebe.com'}</a>
+    {home.linkedin ? <a href={home.linkedin} target="_blank" rel="noopener noreferrer">Linkedin</a> : <span>Linkedin</span>}
+  </footer>
+</SiteLayout>
