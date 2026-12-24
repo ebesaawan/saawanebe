@@ -181,9 +181,10 @@ const featured = ['backlog','fieldwire','struxhub'].map(slug=>projects.find(p=>p
     window.addEventListener('pagehide',finish,{once:true});
     window.addEventListener('resize',finish,{once:true});
     window.addEventListener('scroll',finish,{once:true,passive:true});
+    document.documentElement.classList.remove('intro-pending');
     Promise.allSettled(running.map(a=>a.finished)).then(finish);
   }
   }
   initPortfolioTransition();
-  void playEntrance();
+  void playEntrance().finally(() => document.documentElement.classList.remove('intro-pending'));
 </script>
