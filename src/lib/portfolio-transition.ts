@@ -120,7 +120,7 @@ export function initPortfolioTransition() {
         captions.forEach(e=>e.classList.add('is-revealed'));
         await Promise.all([
           animate(heading!,[{opacity:1},{opacity:0}],{duration:120,easing:'ease-out'}),
-          ...captions.map(e=>animate(e,[{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(14px)'}],{duration:130,easing:'ease-out'}))
+          ...captions.map(e=>animate(e,[{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-14px)'}],{duration:130,easing:'ease-out'}))
         ]);
       }
       setView(view);
@@ -148,7 +148,7 @@ export function initPortfolioTransition() {
         ghosts.forEach(e=>e.remove());
         await Promise.all(captions.map((e,i)=>{
           e.classList.add('is-revealed');
-          return animate(e,[{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,delay:i*115,easing});
+          return animate(e,[{opacity:0,transform:'translateY(-22px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,delay:i*115,easing});
         }));
       } else {
         intro!.style.removeProperty('visibility');
