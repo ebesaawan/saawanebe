@@ -56,13 +56,13 @@
   pointer-events: none;
 }
 .stack-card--struxhub {
-  --x: 46.660%; --y: 40.940%; --angle: -3.7deg; --card-bg: #f2f2f2;
+  --x: 46.660%; --y: 40.940%; --angle: -3.7deg; --card-bg: #7ae2f3;
 }
 .stack-card--fieldwire {
-  --x: 53.341%; --y: 43.466%; --angle: 2.48deg; --card-bg: #c9b7aa;
+  --x: 53.341%; --y: 43.466%; --angle: 2.48deg; --card-bg: #80c4c4;
 }
 .stack-card--backlog {
-  --x: 42.346%; --y: 48.524%; --angle: -5.16deg; --card-bg: #b3e464;
+  --x: 42.346%; --y: 48.524%; --angle: -5.16deg; --card-bg: #aad152;
 }
 .stack-card__image {
   position: absolute;
@@ -151,6 +151,7 @@
 .case-studies-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 28px; }
 .case-study-card { min-width: 0; display: block; container-type: inline-size; }
 .case-study-card:hover { text-decoration: none; }
+.case-study-card:hover h3, .case-study-card:focus-visible h3 { color: #05a4d3; text-decoration: none; }
 .work-thumbnail.stack-card {
   display: block; position: relative; left: auto; top: auto; width: 100%; aspect-ratio: 1;
   transform: none; border-radius: 7.27cqw; box-shadow: none;
