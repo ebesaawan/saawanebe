@@ -11,6 +11,7 @@ const {title,description,isHome=false,inlineHomeHeader=false}=Astro.props;
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>{title}</title>
+<link rel="icon" type="image/svg+xml" href={siteUrl('/favicon-se.svg')}/>
 {description && <meta name="description" content={description}/>}
 {isHome && inlineHomeHeader && <>
 <style is:inline>html.intro-pending .home-hero, html.intro-pending .contact-section { opacity: 0; }</style>
