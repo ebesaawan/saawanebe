@@ -14,6 +14,7 @@
   --muted: #686868;
   --footer-bottom: clamp(48px,12.6857svh,133.2px);
   --footer-height: 38.4px;
+  --thumbnail-shadow: 0 17px 32px -6px rgba(0,0,0,.12), 0 4px 9px -4px rgba(0,0,0,.035);
   --fan-ease: linear(0, .007 1.05%, .027 2.1%, .108 4.4%, .588 13.8%, .696 16.2833%, .785 18.7667%, .861 21.25%, .921 23.7333%, .968 26.2167%, 1.003 28.7%, 1.019 30.75%, 1.031 32.8%, 1.037 35.2%, 1.039 37.8%, 1.035 42.2%, 1.01 55.3%, 1.001 63.3%, .998 73.8%, 1);
   min-height: 100svh;
   color: var(--fg);
@@ -45,7 +46,7 @@
   width: 78.0855%; aspect-ratio: 334.206 / 329.573;
   border-radius: 5.6075cqw;
   background: var(--card-bg);
-  box-shadow: 0 17px 32px -6px rgba(0,0,0,.12), 0 4px 9px -4px rgba(0,0,0,.035);
+  box-shadow: var(--thumbnail-shadow);
   overflow: hidden;
   transform: translate(-50%, -50%) translate(var(--dx, 0),var(--dy, 0)) rotate(var(--angle));
   transition: transform 800ms cubic-bezier(.2,.8,.2,1);
@@ -151,7 +152,16 @@
 .case-study-card:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
 .work-thumbnail.stack-card {
   display: block; position: relative; left: auto; top: auto; width: 100%; aspect-ratio: 1;
-  transform: none; border-radius: 7.27cqw; box-shadow: none; transition: none;
+  transform: none; border-radius: 7.27cqw; box-shadow: none;
+  transition: transform 300ms cubic-bezier(.2,.8,.2,1), box-shadow 300ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .portfolio-stage:not([data-animating]) .case-study-card:hover .work-thumbnail {
+    transform: scale(1.03); box-shadow: var(--thumbnail-shadow);
+  }
+}
+.portfolio-stage:not([data-animating]) .case-study-card:focus-visible .work-thumbnail {
+  transform: scale(1.03); box-shadow: var(--thumbnail-shadow);
 }
 .case-study-caption { margin-top: 16px; overflow: hidden; }
 .case-study-caption-inner h3 { font-size: 24px; line-height: 1.6; font-weight: 700; font-synthesis: weight; letter-spacing: normal; }
@@ -176,5 +186,7 @@
   .case-study-caption-inner p { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .case-studies-close { transition: none; }
+  .case-studies-close, .work-thumbnail.stack-card { transition: none; }
+  .portfolio-stage:not([data-animating]) .case-study-card:hover .work-thumbnail,
+  .portfolio-stage:not([data-animating]) .case-study-card:focus-visible .work-thumbnail { transform: none; }
 }
