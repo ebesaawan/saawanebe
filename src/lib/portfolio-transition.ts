@@ -105,7 +105,7 @@ export function initPortfolioTransition() {
     busy = true;
     const opening = view === 'work';
     try {
-      if (motion.matches || compact.matches || immediate || !Element.prototype.animate) {
+      if (motion.matches || immediate || !Element.prototype.animate) {
         setView(view);
         if(!immediate && compact.matches) window.scrollTo({top:0,behavior:'instant'});
         finish(view);
@@ -126,7 +126,7 @@ export function initPortfolioTransition() {
         ]);
       }
       setView(view);
-      if(!opening) window.scrollTo({top:0,behavior:'instant'});
+      if(!opening || compact.matches) window.scrollTo({top:0,behavior:'instant'});
       const to = cards(view);
       if (!opening) {
         intro!.style.visibility='hidden';
