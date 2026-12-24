@@ -33,7 +33,7 @@
 
 .home-page main.shell { min-height: 100svh; flex: 1; display: flex; flex-direction: column; }
 .home-hero { flex: 1; width: 100%; display: grid; grid-template-columns: minmax(0,400px) minmax(0,428px); justify-content: space-between; align-items: center; gap: 40px; position: relative; padding-block: clamp(32px,10.285714svh,108px) 48px; }
-.home-page .intro { width: 100%; margin: 0; font-size: 24px; line-height: 1.6; }
+.home-page .intro { width: 100%; margin: 0; font-size: 20px; line-height: 1.6; }
 .home-page .intro .prose p { line-height: 1.6; letter-spacing: normal; margin-bottom: 1.6em; }
 .home-page .intro .prose p:last-child { margin-bottom: 0; }
 .home-page .resume-link { display: flex; width: fit-content; align-items: center; gap: 8px; font-size: 18px; line-height: normal; margin-top: 24px; }
@@ -104,12 +104,12 @@
 .home-page .contact-section a:hover, .home-page .contact-section a:focus-visible { color: #05a4d3; text-decoration: none; }
 @media (max-width: 1060px) {
   .home-hero { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 40px; }
-  .home-page .intro { max-width: 400px; font-size: 24px; }
+  .home-page .intro { max-width: 400px; font-size: 20px; }
 }
 @media (max-width: 720px) {
   .home-page { --gutter: 24px; --composition-width: 100%; }
   .home-hero { grid-template-columns: 1fr; gap: 44px; padding-block: clamp(56px,11svh,96px) 0; align-items: start; }
-  .home-page .intro { margin-top: 0; max-width: 400px; font-size: 24px; }
+  .home-page .intro { margin-top: 0; max-width: 400px; font-size: 20px; }
   .home-page .wordmark { margin-bottom: 24px; }
   .case-stack { margin: 0 auto; max-width: 428px; transform: none; }
   .home-page .contact-section { padding-top: 40px; margin-bottom: 40px; }
