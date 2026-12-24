@@ -138,8 +138,9 @@ const featured = ['backlog','fieldwire','struxhub'].map(slug=>projects.find(p=>p
     const links = document.querySelectorAll('.home-page .resume-link, .home-page .contact-section a');
     links.forEach(el=>play(el,[{opacity:0},{opacity:1}],300,mobileEntrance ? textEnd : slideDelay+420));
     // Briefly demonstrate the existing fan interaction after landing.
-    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches && !stack.matches(':hover')) {
       const fanDelay = slideDelay + 750;
+      const fanAnimations: Animation[] = [];
       const hints = [
         ['struxhub', 'translate(-50%, -50%) translate(0cqw,-4cqw) rotate(-3.7deg)'],
         ['fieldwire', 'translate(-50%, -50%) translate(6.8cqw,.8cqw) rotate(10deg)'],
@@ -155,15 +156,26 @@ const featured = ['backlog','fieldwire','struxhub'].map(slug=>projects.find(p=>p
           {transform,offset:.65},
           {transform:resting,offset:1}
         ],{duration:1800,delay:fanDelay,easing:'ease-in-out',fill:'none'});
-        running.push(a);
+        fanAnimations.push(a);
       }
       const label = stack.querySelector('.case-stack__label');
-      if (label) running.push(label.animate([
+      if (label) fanAnimations.push(label.animate([
         {opacity:0,transform:'translate(-50%,-6px)',offset:0},
         {opacity:1,transform:'translate(-50%,0)',offset:.25},
         {opacity:1,transform:'translate(-50%,0)',offset:.75},
         {opacity:0,transform:'translate(-50%,-6px)',offset:1}
       ],{duration:1800,delay:fanDelay,fill:'none',easing:'ease-in-out'}));
+      running.push(...fanAnimations);
+      // Let real hover take precedence over the automatic demonstration.
+      const cancelFan = () => fanAnimations.forEach(animation => animation.cancel());
+      stack.addEventListener('pointerenter',cancelFan,{once:true});
+      const hoverCheck = window.setTimeout(() => {
+        if (stack.matches(':hover')) cancelFan();
+      },fanDelay);
+      Promise.allSettled(fanAnimations.map(animation=>animation.finished)).then(() => {
+        window.clearTimeout(hoverCheck);
+        stack.removeEventListener('pointerenter',cancelFan);
+      });
     }
     let finished = false;
     const finish = () => {
