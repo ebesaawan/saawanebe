@@ -181,7 +181,7 @@ export function initPortfolioTransition() {
     if (!compact.matches || current !== 'work' || busy || y <= 0) {
       delete stage.dataset.scrollUp;
     } else if (Math.abs(y - lastScroll) >= 3) {
-      if (y < lastScroll) stage.dataset.scrollUp = 'true';
+      if (y > lastScroll) stage.dataset.scrollUp = 'true';
       else delete stage.dataset.scrollUp;
     }
     lastScroll = y;
