@@ -11,9 +11,9 @@ const featured = ['backlog','fieldwire','struxhub'].map(slug=>projects.find(p=>p
   <div class="portfolio-stage" data-view="home">
   <div class="home-hero">
     <section class="intro" aria-label="Introduction">
-      <a class="wordmark" href={siteUrl('/')} aria-label="Saawan Ebe — Home">
+      <div class="wordmark" role="img" aria-label="Saawan Ebe">
         <span class="home-wordmark"><img src={siteUrl('/uploads/home/wordmark-saawan.svg')} alt="" width="147.229" height="22.698"/><img src={siteUrl('/uploads/home/wordmark-ebe.svg')} alt="" width="72.2393" height="31.3023"/></span>
-      </a>
+      </div>
       <div class="prose" set:html={renderText(home.introduction)}/>
       <a class="resume-link" href={home.resume} target="_blank" rel="noopener noreferrer">View Resume <span class="resume-arrow" aria-hidden="true" style={`--resume-arrow: url("${siteUrl('/uploads/home/external-arrow.svg')}")`}></span></a>
     </section>
