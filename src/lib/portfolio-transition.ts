@@ -23,6 +23,7 @@ export function initPortfolioTransition() {
   let current: View = 'home';
   let desired: View = 'home';
   let busy = false;
+  let pointerOpen = false;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const compact = window.matchMedia('(max-width: 720px)');
   const spring = 'cubic-bezier(.2,.8,.24,1.025)';
@@ -97,7 +98,9 @@ export function initPortfolioTransition() {
     current = view;
     delete stage!.dataset.scrollUp;
     if(view === 'home') delete stage!.dataset.hoverSuspended;
-    if(view === 'work') close!.focus({preventScroll:true});
+    if(view === 'work') {
+      if (!pointerOpen) close!.focus({preventScroll:true});
+    }
     else stack!.focus({preventScroll:true});
   }
   async function transition(view: View, immediate = false) {
@@ -202,7 +205,7 @@ export function initPortfolioTransition() {
   }
   stack.addEventListener('click',e=>{
     if(e.button!==0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    e.preventDefault(); open();
+    e.preventDefault(); pointerOpen = e.detail > 0; open();
   });
   close.addEventListener('click',dismiss);
   // The opening click often leaves the pointer over the last thumbnail.
