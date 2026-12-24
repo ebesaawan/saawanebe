@@ -133,7 +133,7 @@
 .case-studies-panel::before, .case-studies-panel::after {
   content: ""; flex: 1 1 0px; min-height: 24px;
 }
-.case-studies-panel::before { flex-basis: calc(var(--footer-bottom) + var(--footer-height)); }
+.case-studies-panel::before { flex-basis: min(calc(var(--footer-bottom) + var(--footer-height)), max(0px,calc(100svh - 810px))); }
 .case-studies-heading, .case-studies-grid { flex: 0 0 auto;
 }
 .case-studies-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
