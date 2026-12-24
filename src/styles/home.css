@@ -77,7 +77,7 @@
 .stack-card--backlog .stack-card__image { width: 42.148%; height: 79.345%; left: 28.37%; top: 50.055%; --image-angle: -.06deg; }
 .stack-card--backlog .stack-card__image--second { left: 70.517%; top: 50.009%; }
 .case-stack__label {
-  position: absolute; top: 93.4%; left: 50%; transform: translate(-50%, 6px);
+  position: absolute; top: 93.4%; left: 50%; transform: translate(-50%, -6px);
   white-space: nowrap; font-size: 18px; line-height: 1.2; color: var(--muted);
   opacity: 0; transition: opacity 200ms ease, transform 280ms ease;
 }
