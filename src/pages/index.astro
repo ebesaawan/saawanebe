@@ -57,13 +57,26 @@ const featured = ['backlog','fieldwire','struxhub'].map(slug=>projects.find(p=>p
   const stack = stage?.querySelector<HTMLElement>('.case-stack');
   const prose = stage?.querySelector<HTMLElement>('.intro .prose');
   let seen = false;
-  try { seen = sessionStorage.getItem('portfolio-intro-seen-v3') === '1'; } catch {}
+  try { seen = sessionStorage.getItem('portfolio-intro-seen-v4') === '1'; } catch {}
   if (stage && stack && prose && !seen && !location.hash &&
       !matchMedia('(prefers-reduced-motion: reduce)').matches && Element.prototype.animate) {
-    try { sessionStorage.setItem('portfolio-intro-seen', '1'); } catch {}
+    try { sessionStorage.setItem('portfolio-intro-seen-v4', '1'); } catch {}
     const running: Animation[] = [];
-    const originals: {node: Text; wrapper: HTMLElement}[] = [];
-    const walker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT);
+    // Keep the original prose in normal flow so the resume link never reflows.
+    const overlay = prose.cloneNode(true) as HTMLElement;
+    overlay.setAttribute('aria-hidden','true');
+    overlay.inert = true;
+    const previousPosition = prose.style.position;
+    const previousOpacity = prose.style.opacity;
+    const previousVisibility = prose.style.visibility;
+    prose.style.position = 'relative';
+    Object.assign(overlay.style,{position:'absolute',inset:'0',margin:'0',pointerEvents:'none'});
+    const originalChildren = [...prose.childNodes];
+    const holder = document.createElement('div');
+    holder.style.visibility = 'hidden';
+    holder.append(...originalChildren);
+    prose.append(holder,overlay);
+    const walker = document.createTreeWalker(overlay, NodeFilter.SHOW_TEXT);
     const nodes: Text[] = [];
     while (walker.nextNode()) nodes.push(walker.currentNode as Text);
     let order = 0;
@@ -87,7 +100,7 @@ const featured = ['backlog','fieldwire','struxhub'].map(slug=>projects.find(p=>p
         wrapper.append(word);
       }
       node.replaceWith(wrapper);
-      originals.push({node,wrapper});
+
     }
     const slideDelay = 100 + order*9 + 180;
     play(stack,[{opacity:0,translate:'-72px 0'},{opacity:1,translate:'0 0'}],650,slideDelay);
@@ -126,7 +139,11 @@ const featured = ['backlog','fieldwire','struxhub'].map(slug=>projects.find(p=>p
       if (finished) return;
       finished = true;
       running.forEach(a=>a.cancel());
-      originals.forEach(({node,wrapper})=>wrapper.replaceWith(node));
+      overlay.remove();
+      holder.replaceWith(...originalChildren);
+      prose.style.position = previousPosition;
+      prose.style.opacity = previousOpacity;
+      prose.style.visibility = previousVisibility;
     };
     stack.addEventListener('click',finish,{capture:true,once:true});
     document.addEventListener('focusin',finish,{once:true});
