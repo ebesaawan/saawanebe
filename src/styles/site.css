@@ -7,3 +7,10 @@
 
 /* Continuous thumbnail corners; border-radius remains the fallback. */
 .thumbnail, .stack-card { corner-shape: squircle; }
+
+@supports (corner-shape: squircle) {
+  .thumbnail { border-radius: 19.2px; }
+  .home-page .project-card .thumbnail { border-radius: 26px; }
+  .case-stack .stack-card { border-radius: 8.972cqw; }
+  .portfolio-stage .work-thumbnail.stack-card { border-radius: 11.632cqw; }
+}
