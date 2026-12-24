@@ -59,10 +59,10 @@
   --x: 46.660%; --y: 40.940%; --angle: -3.7deg; --card-bg: #7ae2f3;
 }
 .stack-card--fieldwire {
-  --x: 53.341%; --y: 43.466%; --angle: 2.48deg; --card-bg: #80c4c4;
+  --x: 53.341%; --y: 43.466%; --angle: 2.48deg; --card-bg: #62e3ba;
 }
 .stack-card--backlog {
-  --x: 42.346%; --y: 48.524%; --angle: -5.16deg; --card-bg: #aad152;
+  --x: 42.346%; --y: 48.524%; --angle: -5.16deg; --card-bg: #bfe75f;
 }
 .stack-card__image {
   position: absolute;

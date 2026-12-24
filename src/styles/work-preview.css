@@ -36,8 +36,8 @@
 .home-page .project-grid { grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 46px; row-gap: 46px; }
 .home-page .project-card { display: flex; flex-direction: column; min-width: 0; }
 .home-page .thumbnail { display: flex; align-items: center; justify-content: center; aspect-ratio: 475/450; border-radius: 16px; background: #f2f2f2; overflow: hidden; position: relative; container-type: inline-size; }
-.home-page .thumbnail--backlog { background: #aad152; }
-.home-page .thumbnail--fieldwire { background: #80c4c4; }
+.home-page .thumbnail--backlog { background: #bfe75f; }
+.home-page .thumbnail--fieldwire { background: #62e3ba; }
 .home-page .thumbnail--struxhub { background: #7ae2f3; }
 .home-page .thumbnail img { flex: none; display: block; width: 100%; height: 100%; object-fit: contain; padding: 0; transition: none; }
 .home-page .project-card:hover .thumbnail img { transform: none; }
