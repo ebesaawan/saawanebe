@@ -92,8 +92,9 @@
 .home-page .contact-section {
   display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap;
   margin: auto 26px clamp(48px,12.6857svh,133.2px) 0;
-  padding-top: 0; font-size: 24px; line-height: 1.6;
+  padding-top: 0; min-height: 38.4px; font-size: 18px; line-height: normal; color: var(--muted);
 }
+.home-page .contact-section a:hover, .home-page .contact-section a:focus-visible { color: #05a4d3; text-decoration: none; }
 @media (max-width: 1060px) {
   .home-hero { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 40px; }
   .home-page .intro { max-width: 400px; font-size: 24px; }
@@ -105,7 +106,7 @@
   .home-page .intro { margin-top: 0; max-width: 400px; font-size: 24px; }
   .home-page .wordmark { margin-bottom: 24px; }
   .case-stack { margin: 0 auto; max-width: 428px; }
-  .home-page .contact-section { font-size: 19px; padding-top: 40px; margin-bottom: 40px; }
+  .home-page .contact-section { padding-top: 40px; margin-bottom: 40px; }
 }
 @media (hover: none), (pointer: coarse) {
   .case-stack__label { opacity: 1; transform: translate(-50%,0); }
