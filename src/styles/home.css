@@ -12,6 +12,8 @@
   --gutter: 32px;
   --fg: #2b2b2b;
   --muted: #686868;
+  --footer-bottom: clamp(48px,12.6857svh,133.2px);
+  --footer-height: 38.4px;
   --fan-ease: linear(0, .007 1.05%, .027 2.1%, .108 4.4%, .588 13.8%, .696 16.2833%, .785 18.7667%, .861 21.25%, .921 23.7333%, .968 26.2167%, 1.003 28.7%, 1.019 30.75%, 1.031 32.8%, 1.037 35.2%, 1.039 37.8%, 1.035 42.2%, 1.01 55.3%, 1.001 63.3%, .998 73.8%, 1);
   min-height: 100svh;
   color: var(--fg);
@@ -32,7 +34,7 @@
 .home-page .intro .prose p { line-height: 1.6; letter-spacing: normal; margin-bottom: 1.6em; }
 .home-page .intro .prose p:last-child { margin-bottom: 0; }
 .home-page .resume-link { display: flex; width: fit-content; align-items: center; gap: 8px; font-size: 18px; line-height: normal; margin-top: 24px; }
-.home-page .resume-link img { width: 12px; height: 12px; }
+.home-page .resume-arrow { width: 12px; height: 12px; flex: 0 0 12px; background: currentColor; mask: var(--resume-arrow) center / contain no-repeat; -webkit-mask: var(--resume-arrow) center / contain no-repeat; }
 
 .case-stack { position: relative; align-self: center; display: block; width: 100%; aspect-ratio: 428 / 460; margin: 0 0 -17.3%; isolation: isolate; container-type: inline-size; -webkit-tap-highlight-color: transparent; }
 .case-stack:hover { text-decoration: none; }
@@ -91,9 +93,10 @@
 
 .home-page .contact-section {
   display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap;
-  margin: auto 26px clamp(48px,12.6857svh,133.2px) 0;
-  padding-top: 0; min-height: 38.4px; font-size: 18px; line-height: normal; color: var(--muted);
+  margin: auto 26px var(--footer-bottom) 0;
+  padding-top: 0; min-height: var(--footer-height); font-size: 18px; line-height: normal; color: var(--muted);
 }
+.home-page .resume-link:hover, .home-page .resume-link:focus-visible,
 .home-page .contact-section a:hover, .home-page .contact-section a:focus-visible { color: #05a4d3; text-decoration: none; }
 @media (max-width: 1060px) {
   .home-hero { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 40px; }
@@ -121,7 +124,17 @@
 .case-studies-panel {
   flex: 1;
   width: min(1048px, calc(100vw - max(var(--gutter), (100vw - var(--width)) / 2) - var(--gutter)));
-  padding-block: clamp(48px,calc(50svh - 365px),160px) clamp(20px,calc(10.526svh - 62.5px),48px);
+  display: flex; flex-direction: column;
+  padding-block: 0;
+}
+/* Center the title and complete card grid in the viewport, rather than
+   fixing the title to a viewport-dependent top margin. Reserve the footer's
+   space, but yield the bias on shorter screens to avoid overlap. */
+.case-studies-panel::before, .case-studies-panel::after {
+  content: ""; flex: 1 1 0px; min-height: 24px;
+}
+.case-studies-panel::before { flex-basis: calc(var(--footer-bottom) + var(--footer-height)); }
+.case-studies-heading, .case-studies-grid { flex: 0 0 auto;
 }
 .case-studies-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
 .case-studies-heading h2 { font-size: 32px; line-height: 1.5; font-weight: 700; font-synthesis: weight; letter-spacing: normal; }
@@ -155,6 +168,7 @@
 .portfolio-ghost--card { transform-origin: center; z-index: 60; }
 @media (max-width: 720px) {
   .case-studies-panel { width: 100%; padding-block: clamp(56px,11svh,96px) 0; }
+  .case-studies-panel::before, .case-studies-panel::after { display: none; }
   .case-studies-heading { margin-bottom: 28px; }
   .case-studies-heading h2 { font-size: 28px; }
   .case-studies-grid { grid-template-columns: 1fr; gap: 36px; }
