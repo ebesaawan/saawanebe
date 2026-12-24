@@ -1,12 +1,14 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import PortfolioThumbnail from '../components/PortfolioThumbnail.astro';
 import home from '../../content/home.json';
-import {projects,renderText,imageUrl,siteUrl} from '../lib/content';
+import {projects,renderText,siteUrl} from '../lib/content';
 import '../styles/home.css';
 
-const featured = ['struxhub','fieldwire','backlog'].map(slug=>projects.find(p=>p.slug===slug)).filter(p=>p !== undefined);
+const featured = ['backlog','fieldwire','struxhub'].map(slug=>projects.find(p=>p.slug===slug)).filter(p=>p !== undefined);
 ---
 <SiteLayout title="Saawan Ebe — Product Design" description="Selected product design case studies by Saawan Ebe." isHome inlineHomeHeader>
+  <div class="portfolio-stage" data-view="home">
   <div class="home-hero">
     <section class="intro" aria-label="Introduction">
       <a class="wordmark" href={siteUrl('/')} aria-label="Saawan Ebe — Home">
@@ -15,20 +17,40 @@ const featured = ['struxhub','fieldwire','backlog'].map(slug=>projects.find(p=>p
       <div class="prose" set:html={renderText(home.introduction)}/>
       <a class="resume-link" href={home.resume} target="_blank" rel="noopener noreferrer">View Resume <img src={siteUrl('/uploads/home/external-arrow.svg')} width="12" height="12" alt=""/></a>
     </section>
-    <a class="case-stack" href={siteUrl('/work/')} aria-label="View case studies">
+    <a class="case-stack" href={siteUrl('/work/')} aria-label="View case studies" aria-controls="case-studies" aria-expanded="false">
       <span class="case-stack__cards" aria-hidden="true">
-        {featured.map(p => (
-          <span class:list={['stack-card', 'stack-card--'+p.slug]}>
-            {imageUrl(p.cover) && <img class="stack-card__image" src={imageUrl(p.cover)} alt="" decoding="async"/>}
-            {p.cover.secondary_image && <img class="stack-card__image stack-card__image--second" src={siteUrl(p.cover.secondary_image)} alt="" decoding="async"/>}
-          </span>
-        ))}
+        {[...featured].reverse().map(p => <PortfolioThumbnail project={p}/>)}
       </span>
       <span class="case-stack__label" aria-hidden="true">View Case Studies</span>
     </a>
+  </div>
+  <section id="case-studies" class="case-studies-panel" aria-labelledby="case-studies-title" hidden inert>
+    <div class="case-studies-heading">
+      <h2 id="case-studies-title">Case Studies</h2>
+      <button class="case-studies-close" type="button" aria-label="Close case studies">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M2 2L26 26M26 2L2 26" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="case-studies-grid">
+      {featured.map((p,i)=><a class="case-study-card" href={siteUrl('/'+p.slug+'/')} style={`--order:${i}`}>
+        <PortfolioThumbnail project={p} expanded/>
+        <div class="case-study-caption">
+          <div class="case-study-caption-inner">
+            <h3>{p.home_title || p.title}</h3>
+            <p>{p.summary}</p>
+          </div>
+        </div>
+      </a>)}
+    </div>
+  </section>
   </div>
   <footer class="contact-section" aria-label="Contact">
     <a href={home.contact}>{home.contact.startsWith('mailto:')?home.contact.replace(/^mailto:/,''):'hello@saawanebe.com'}</a>
     {home.linkedin ? <a href={home.linkedin} target="_blank" rel="noopener noreferrer">Linkedin</a> : <span>Linkedin</span>}
   </footer>
 </SiteLayout>
+
+<script>
+  import { initPortfolioTransition } from '../lib/portfolio-transition';
+  initPortfolioTransition();
+</script>

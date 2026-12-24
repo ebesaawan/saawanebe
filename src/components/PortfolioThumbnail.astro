@@ -1,0 +1,10 @@
+---
+import {imageUrl,siteUrl} from '../lib/content';
+import type {Project} from '../lib/content';
+interface Props { project: Project; expanded?: boolean }
+const {project:p,expanded=false}=Astro.props;
+---
+<span class:list={['stack-card','stack-card--'+p.slug,{'work-thumbnail':expanded}]} data-project={p.slug} aria-hidden="true">
+  {imageUrl(p.cover) && <img class="stack-card__image" src={imageUrl(p.cover)} alt="" decoding="async"/>}
+  {p.cover.secondary_image && <img class="stack-card__image stack-card__image--second" src={siteUrl(p.cover.secondary_image)} alt="" decoding="async"/>}
+</span>
