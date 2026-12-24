@@ -60,10 +60,10 @@ const featured = ['backlog','fieldwire','struxhub'].map(slug=>projects.find(p=>p
   const stack = stage?.querySelector<HTMLElement>('.case-stack');
   const prose = stage?.querySelector<HTMLElement>('.intro .prose');
   let seen = false;
-  try { seen = sessionStorage.getItem('portfolio-intro-seen-v9') === '1'; } catch {}
+  try { seen = sessionStorage.getItem('portfolio-intro-seen-v10') === '1'; } catch {}
   if (stage && stack && prose && !seen && !location.hash &&
       !matchMedia('(prefers-reduced-motion: reduce)').matches && Element.prototype.animate) {
-    try { sessionStorage.setItem('portfolio-intro-seen-v9', '1'); } catch {}
+    try { sessionStorage.setItem('portfolio-intro-seen-v10', '1'); } catch {}
     const running: Animation[] = [];
     // Measure the real text before animation; never change its wrapping or whitespace.
     const overlay = document.createElement('div');
@@ -90,16 +90,29 @@ const featured = ['backlog','fieldwire','struxhub'].map(slug=>projects.find(p=>p
       const orders = [[2,0,4,3,5,1],[2,0,1]];
       let index = 0;
       logo.querySelectorAll('img').forEach((img,i) => {
-        const svg = new DOMParser().parseFromString(sources[i],'image/svg+xml').documentElement as unknown as SVGSVGElement;
+        const svg = document.importNode(new DOMParser().parseFromString(sources[i],'image/svg+xml').documentElement,true) as unknown as SVGSVGElement;
         const rect = img.getBoundingClientRect();
         svg.setAttribute('aria-hidden','true');
         Object.assign(svg.style,{position:'fixed',left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',overflow:'hidden',pointerEvents:'none',zIndex:'10'});
         const paths = [...svg.querySelectorAll('path')];
-        orders[i].forEach(j => play(paths[j],[{transform:'translateY(110%)'},{transform:'translateY(0)'}],330,index++*40));
-        img.style.visibility = 'hidden';
-        logoImages.push(img);
         document.body.append(svg);
         logoOverlays.push(svg);
+        const animations: Animation[] = [];
+        try {
+          orders[i].forEach(j => {
+            const a = paths[j].animate([{transform:'translateY('+rect.height+'px)'},{transform:'translateY(0px)'}],{duration:330,delay:index++*40,fill:'both',easing:'cubic-bezier(.2,.75,.25,1)'});
+            animations.push(a);
+            running.push(a);
+          });
+          img.style.visibility = 'hidden';
+          logoImages.push(img);
+          const restore = () => { img.style.removeProperty('visibility'); svg.remove(); };
+          Promise.allSettled(animations.map(a=>a.finished)).then(restore);
+          window.setTimeout(restore,800);
+        } catch {
+          svg.remove();
+          img.style.removeProperty('visibility');
+        }
       });
     }
     const range = document.createRange();
