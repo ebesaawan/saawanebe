@@ -197,7 +197,7 @@
 .portfolio-ghost--intro { z-index: 50; }
 .portfolio-ghost--card { transform-origin: center; z-index: 60; }
 @media (max-width: 720px) {
-  .case-studies-panel { width: 100%; padding-block: clamp(56px,11svh,96px) 0; }
+  .case-studies-panel { width: 100%; padding-block: 12px 0; }
   .case-studies-panel::before, .case-studies-panel::after { display: none; }
   .case-studies-heading { margin-bottom: 28px; }
   .case-studies-heading h2 { font-size: 28px; }
@@ -212,7 +212,7 @@
 }
 
 @media (max-width: 720px) {
-  .portfolio-stage:not([data-animating]) .case-studies-heading {
+  .portfolio-stage .case-studies-heading {
     position: sticky; top: 0; z-index: 40;
     margin-inline: calc(-1 * var(--gutter)); padding: 12px var(--gutter);
     background: rgba(255,255,255,.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
