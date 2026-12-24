@@ -4,7 +4,7 @@
 type View = 'home' | 'work';
 type Card = {
   slug: string; element: HTMLElement; cx: number; cy: number;
-  width: number; height: number; rotation: number; radius: string; shadow: string;
+  width: number; height: number; rotation: number; radius: string; shadow: string; opacity: string;
 };
 
 export function initPortfolioTransition() {
@@ -37,9 +37,14 @@ export function initPortfolioTransition() {
       const matrix = css.transform === 'none' ? new DOMMatrix() : new DOMMatrix(css.transform);
       return {
         slug: element.dataset.project!, element, cx: rect.left + rect.width / 2,
-        cy: rect.top + rect.height / 2, width: parseFloat(css.width), height: parseFloat(css.height),
+        cy: rect.top + rect.height / 2,
+        // The expanded card can be scaled by its link wrapper during hover.
+        // Its unrotated bounding box includes that scale; the stack needs
+        // its original layout dimensions because its cards are rotated.
+        width: view === 'work' ? rect.width : parseFloat(css.width),
+        height: view === 'work' ? rect.height : parseFloat(css.height),
         rotation: Math.atan2(matrix.b, matrix.a) * 180 / Math.PI,
-        radius: css.borderRadius, shadow: css.boxShadow
+        radius: css.borderRadius, shadow: css.boxShadow, opacity: css.opacity
       };
     });
   }
@@ -64,7 +69,7 @@ export function initPortfolioTransition() {
     Object.assign(ghost.style,{
       left:`${from.cx-from.width/2}px`, top:`${from.cy-from.height/2}px`,
       width:`${from.width}px`, height:`${from.height}px`, aspectRatio:'auto',
-      visibility:'visible', borderRadius:from.radius, boxShadow:from.shadow,
+      visibility:'visible', borderRadius:from.radius, boxShadow:from.shadow, opacity:from.opacity,
       transform:`rotate(${from.rotation}deg)`, zIndex:String(60+(['struxhub','fieldwire','backlog'].indexOf(from.slug)))
     });
     document.body.append(ghost);
@@ -130,8 +135,8 @@ export function initPortfolioTransition() {
         if(!end) return Promise.resolve();
         const delay = (opening ? ['backlog','fieldwire','struxhub'] : ['struxhub','fieldwire','backlog']).indexOf(start.slug)*32;
         return animate(ghosts[i],[
-          {transform:`translate(0px,0px) rotate(${start.rotation}deg) scale(1,1)`,borderRadius:start.radius,boxShadow:start.shadow},
-          {transform:`translate(${end.cx-start.cx}px,${end.cy-start.cy}px) rotate(${end.rotation}deg) scale(${end.width/start.width},${end.height/start.height})`,borderRadius:end.radius,boxShadow:end.shadow}
+          {transform:`translate(0px,0px) rotate(${start.rotation}deg) scale(1,1)`,borderRadius:start.radius,boxShadow:start.shadow,opacity:start.opacity},
+          {transform:`translate(${end.cx-start.cx}px,${end.cy-start.cy}px) rotate(${end.rotation}deg) scale(${end.width/start.width},${end.height/start.height})`,borderRadius:end.radius,boxShadow:end.shadow,opacity:end.opacity}
         ],{duration:660,delay:Math.max(0,delay),easing:spring});
       });
       if(opening) {
