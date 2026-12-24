@@ -1,7 +1,7 @@
 {
   "name": "Struxhub",
   "title": "Authentication Using QR Codes",
-  "summary": "Learn about how I designed an app, at Struxhub, to let companies track time of job site workers using QR codes assigned to them.",
+  "summary": "Designing a digital badge system to track worker attendance, equipment usage and certifications, reducing on-site authentication time by 35%.",
   "intro": "Struxhub is a construction logistics tool that aims to be the go-to app for field construction.\n\nI led end-to-end UX/UI for a role-based QR badge system piloted with Truebeck Construction. We cut on-site authentication time by 35% with a QR-based badge system.",
   "timeline": "2023",
   "responsibilities": "User experience, User interface design, Design systems, User testing and Prototyping",
