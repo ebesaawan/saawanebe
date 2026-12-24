@@ -12,6 +12,17 @@ const {title,description,isHome=false,inlineHomeHeader=false}=Astro.props;
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>{title}</title>
 {description && <meta name="description" content={description}/>}
+{isHome && inlineHomeHeader && <>
+<style is:inline>html.intro-pending .home-hero, html.intro-pending .contact-section { opacity: 0; }</style>
+<script is:inline>
+try {
+  if (!sessionStorage.getItem('portfolio-intro-seen-v10') && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('intro-pending');
+    setTimeout(() => document.documentElement.classList.remove('intro-pending'), 1800);
+  }
+} catch {}
+</script>
+</>}
 </head>
 <body class={isHome?'home-page':'case-page'}>
 {!inlineHomeHeader && <header class="site-header shell"><a class="wordmark" href={siteUrl('/')} aria-label="Saawan Ebe — Home">{isHome ? <span class="home-wordmark"><img src={siteUrl('/uploads/home/wordmark-saawan.svg')} alt="" width="147.229" height="22.698"/><img src={siteUrl('/uploads/home/wordmark-ebe.svg')} alt="" width="72.2393" height="31.3023"/></span> : home.name}</a>{!isHome && <nav aria-label="Main navigation"><a href={siteUrl('/')}>Home</a><a href={home.resume} target="_blank" rel="noopener noreferrer">Resume</a></nav>}</header>}
