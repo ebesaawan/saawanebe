@@ -25,7 +25,7 @@
 }
 .resume-page .resume-header {
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
-  padding-top: 93px; margin-bottom: 81px;
+  padding-top: 93px; margin-bottom: 56px;
 }
 .resume-page .resume-wordmark { display: flex; align-items: flex-end; gap: 8px; flex-shrink: 0; }
 .resume-page .resume-wordmark img { display: block; width: auto; height: auto; max-width: none; }
