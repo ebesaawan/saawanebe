@@ -40,7 +40,7 @@
 .resume-page h3 { font-size: 18px; color: #000; }
 .resume-title-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 20px; }
 .resume-download { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; font-size: 20px; color: var(--muted); }
-.resume-download img { flex: 0 0 auto; width: 31px; height: 23px; }
+.resume-download svg { flex: 0 0 auto; width: 31px; height: 23px; }
 .resume-section + .resume-section { margin-top: 28px; }
 .resume-entries { display: grid; gap: 20px; }
 .resume-entry { display: grid; grid-template-columns: minmax(0, 242fr) minmax(0, 501fr) minmax(0, 233fr); gap: 24px; align-items: start; }
@@ -67,7 +67,7 @@
   .resume-page h1 { font-size: 28px; }
   .resume-page h2 { font-size: 22px; margin-bottom: 20px; }
   .resume-download { font-size: 16px; gap: 8px; }
-  .resume-download img { width: 24px; height: auto; }
+  .resume-download svg { width: 24px; height: auto; }
   .resume-title-row { margin-bottom: 28px; gap: 12px; }
   .resume-entries { gap: 28px; }
   .resume-entry { grid-template-columns: 1fr; gap: 2px; }

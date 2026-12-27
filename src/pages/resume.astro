@@ -12,7 +12,11 @@ const pdf = driveId ? 'https://drive.google.com/uc?export=download&id=' + encode
   <div class="resume-title-row">
     <h1>Resume</h1>
     <a class="resume-download" href={pdf} target="_blank" rel="noopener noreferrer">
-      <img src={siteUrl('/uploads/resume/download.svg')} width="31" height="23" alt=""/>
+      <svg width="31" height="23" viewBox="0 0 31 23" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M0.953846 13.6169V22.0464H30.0462V13.6169"/>
+        <path d="M9.40495 11.2584L15.5477 17.1515L21.5951 11.2012"/>
+        <path d="M15.5 17.037L15.5 0"/>
+      </svg>
       <span>Download PDF</span>
     </a>
   </div>
