@@ -28,7 +28,9 @@
   padding-top: 93px; margin-bottom: 56px;
 }
 .resume-page .resume-wordmark { display: flex; align-items: flex-end; gap: 8px; flex-shrink: 0; }
-.resume-page .resume-wordmark img { display: block; width: auto; height: auto; max-width: none; }
+.resume-page .resume-wordmark svg { display: block; height: auto; max-width: none; flex-shrink: 0; overflow: hidden; }
+.resume-page .resume-wordmark svg:first-child { width: 147.229px; }
+.resume-page .resume-wordmark svg:last-child { width: 72.2393px; }
 .resume-page .resume-header nav { display: flex; gap: 32px; align-items: center; color: var(--muted); line-height: normal; }
 .resume-page a:hover, .resume-page a:focus-visible { color: #05a4d3; text-decoration: none; }
 .resume-page main { flex: 1; }
@@ -60,8 +62,8 @@
   .resume-page .shell { width: calc(100% - 48px); margin-inline: 24px; }
   .resume-page .resume-header { padding-top: 40px; margin-bottom: 52px; gap: 12px; }
   .resume-page .resume-wordmark { gap: 5px; }
-  .resume-page .resume-wordmark img:first-child { width: 106px; height: auto; }
-  .resume-page .resume-wordmark img:last-child { width: 52px; height: auto; }
+  .resume-page .resume-wordmark svg:first-child { width: 106px; height: auto; }
+  .resume-page .resume-wordmark svg:last-child { width: 52px; height: auto; }
   .resume-page .resume-header nav { gap: 16px; font-size: 16px; }
   .resume-page .resume-header nav span { display: none; }
   .resume-page h1 { font-size: 28px; }
@@ -76,4 +78,42 @@
   .resume-role ul { margin-top: 8px; }
   .resume-section + .resume-section { margin-top: 40px; }
   .resume-page .resume-footer { padding: 56px 0 48px; font-size: 16px; }
+}
+
+/* Entrance: reveal SVG letters in the homepage's order, then the content.
+   CSS runs from first paint without moving any layout boxes. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes resume-letter-reveal {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  @keyframes resume-content-reveal {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .resume-wordmark svg path {
+    transform-box: view-box;
+    animation: resume-letter-reveal 330ms cubic-bezier(.2,.75,.25,1) calc(var(--letter-order, 0) * 40ms) backwards;
+  }
+  .resume-wordmark svg:first-child path:nth-child(3) { --letter-order: 0; }
+  .resume-wordmark svg:first-child path:nth-child(1) { --letter-order: 1; }
+  .resume-wordmark svg:first-child path:nth-child(5) { --letter-order: 2; }
+  .resume-wordmark svg:first-child path:nth-child(4) { --letter-order: 3; }
+  .resume-wordmark svg:first-child path:nth-child(6) { --letter-order: 4; }
+  .resume-wordmark svg:first-child path:nth-child(2) { --letter-order: 5; }
+  .resume-wordmark svg:last-child path:nth-child(3) { --letter-order: 6; }
+  .resume-wordmark svg:last-child path:nth-child(1) { --letter-order: 7; }
+  .resume-wordmark svg:last-child path:nth-child(2) { --letter-order: 8; }
+  .resume-header nav, .resume-title-row, .resume-section h2, .resume-entry, .resume-footer {
+    animation: resume-content-reveal 340ms cubic-bezier(.2,.75,.25,1) var(--reveal-delay, 0ms) backwards;
+  }
+  .resume-header nav { --reveal-delay: 380ms; }
+  .resume-title-row { --reveal-delay: 550ms; }
+  .resume-section h2 { --reveal-delay: 640ms; }
+  .resume-entry { --reveal-delay: calc(700ms + var(--entry-order, 0) * 55ms); }
+  .resume-section + .resume-section h2 { --reveal-delay: 1020ms; }
+  .resume-section + .resume-section .resume-entry { --reveal-delay: calc(1080ms + var(--entry-order, 0) * 55ms); }
+  .resume-footer { --reveal-delay: 1240ms; }
+  .resume-wordmark:focus-visible svg path, .resume-header nav:focus-within,
+  .resume-title-row:focus-within, .resume-footer:focus-within { animation: none; }
 }

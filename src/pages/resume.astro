@@ -23,7 +23,7 @@ const pdf = driveId ? 'https://drive.google.com/uc?export=download&id=' + encode
   <section aria-labelledby="experience-heading" class="resume-section">
     <h2 id="experience-heading">Experience</h2>
     <div class="resume-entries">
-      {resume.experience.map(job => <article class="resume-entry">
+      {resume.experience.map((job, i) => <article class="resume-entry" style={`--entry-order:${Math.min(i, 5)}`}>
         <h3>{job.company}</h3>
         <div class="resume-role">
           <p>{job.role}</p>
@@ -36,7 +36,7 @@ const pdf = driveId ? 'https://drive.google.com/uc?export=download&id=' + encode
   <section aria-labelledby="education-heading" class="resume-section">
     <h2 id="education-heading">Education</h2>
     <div class="resume-entries">
-      {resume.education.map(school => <article class="resume-entry">
+      {resume.education.map((school, i) => <article class="resume-entry" style={`--entry-order:${Math.min(i, 4)}`}>
         <h3>{school.institution}</h3>
         <div class="resume-role"><p>{school.degree}</p></div>
         <p class="resume-dates">{school.dates}</p>
