@@ -1,0 +1,42 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import home from '../../content/home.json';
+import resume from '../../content/resume.json';
+import {siteUrl} from '../lib/content';
+import '../styles/resume.css';
+
+const driveId = home.resume.match(/^https:\/\/drive\.google\.com\/file\/d\/([^/]+)/)?.[1];
+const pdf = driveId ? 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(driveId) : siteUrl(home.resume);
+---
+<SiteLayout title="Resume — Saawan Ebe" description="Experience and education of Saawan Ebe, multidisciplinary designer." isResume>
+  <div class="resume-title-row">
+    <h1>Resume</h1>
+    <a class="resume-download" href={pdf} target="_blank" rel="noopener noreferrer">
+      <img src={siteUrl('/uploads/resume/download.svg')} width="31" height="23" alt=""/>
+      <span>Download PDF</span>
+    </a>
+  </div>
+  <section aria-labelledby="experience-heading" class="resume-section">
+    <h2 id="experience-heading">Experience</h2>
+    <div class="resume-entries">
+      {resume.experience.map(job => <article class="resume-entry">
+        <h3>{job.company}</h3>
+        <div class="resume-role">
+          <p>{job.role}</p>
+          {job.highlights?.length && <ul>{job.highlights.map(highlight => <li>{highlight}</li>)}</ul>}
+        </div>
+        <p class="resume-dates">{job.dates}</p>
+      </article>)}
+    </div>
+  </section>
+  <section aria-labelledby="education-heading" class="resume-section">
+    <h2 id="education-heading">Education</h2>
+    <div class="resume-entries">
+      {resume.education.map(school => <article class="resume-entry">
+        <h3>{school.institution}</h3>
+        <div class="resume-role"><p>{school.degree}</p></div>
+        <p class="resume-dates">{school.dates}</p>
+      </article>)}
+    </div>
+  </section>
+</SiteLayout>

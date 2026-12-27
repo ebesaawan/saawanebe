@@ -2,8 +2,8 @@
 import home from '../../content/home.json';
 import {siteUrl} from '../lib/content';
 import '../styles/site.css';
-interface Props { title:string; description?:string; isHome?:boolean; inlineHomeHeader?:boolean }
-const {title,description,isHome=false,inlineHomeHeader=false}=Astro.props;
+interface Props { title:string; description?:string; isHome?:boolean; inlineHomeHeader?:boolean; isResume?:boolean }
+const {title,description,isHome=false,inlineHomeHeader=false,isResume=false}=Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -27,9 +27,11 @@ try {
 </script>
 </>}
 </head>
-<body class={isHome?'home-page':'case-page'}>
-{!inlineHomeHeader && <header class="site-header shell"><a class="wordmark" href={siteUrl('/')} aria-label="Saawan Ebe — Home">{isHome ? <span class="home-wordmark"><img src={siteUrl('/uploads/home/wordmark-saawan.svg')} alt="" width="147.229" height="22.698"/><img src={siteUrl('/uploads/home/wordmark-ebe.svg')} alt="" width="72.2393" height="31.3023"/></span> : home.name}</a>{!isHome && <nav aria-label="Main navigation"><a href={siteUrl('/')}>Home</a><a href={home.resume} target="_blank" rel="noopener noreferrer">Resume</a></nav>}</header>}
+<body class={isResume?'resume-page':isHome?'home-page':'case-page'}>
+{isResume && <header class="resume-header shell"><a class="resume-wordmark" href={siteUrl('/')} aria-label="Saawan Ebe — Home"><img src={siteUrl('/uploads/home/wordmark-saawan.svg')} alt="" width="147.229" height="22.698"/><img src={siteUrl('/uploads/home/wordmark-ebe.svg')} alt="" width="72.2393" height="31.3023"/></a><nav aria-label="Main navigation"><a href={siteUrl('/')}>Home</a><span aria-current="page">Resume</span></nav></header>}
+{!inlineHomeHeader && !isResume && <header class="site-header shell"><a class="wordmark" href={siteUrl('/')} aria-label="Saawan Ebe — Home">{isHome ? <span class="home-wordmark"><img src={siteUrl('/uploads/home/wordmark-saawan.svg')} alt="" width="147.229" height="22.698"/><img src={siteUrl('/uploads/home/wordmark-ebe.svg')} alt="" width="72.2393" height="31.3023"/></span> : home.name}</a>{!isHome && <nav aria-label="Main navigation"><a href={siteUrl('/')}>Home</a><a href={siteUrl('/resume/')}>Resume</a></nav>}</header>}
 <main class="shell"><slot/></main>
-{!isHome && <footer class="shell site-footer"><a href={siteUrl('/')}>Work</a><a href={siteUrl(home.creative_work || '/play/')}>Play</a><a href={siteUrl('/about/')}>About</a><a href={home.resume} target="_blank" rel="noopener noreferrer">Resume</a><span>© {new Date().getFullYear()} Saawan Ebe</span></footer>}
+{isResume && <footer class="resume-footer shell" aria-label="Contact"><a href={home.contact}>{home.contact.replace(/^mailto:/,'')}</a>{home.linkedin && <a href={home.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>}</footer>}
+{!isHome && !isResume && <footer class="shell site-footer"><a href={siteUrl('/')}>Work</a><a href={siteUrl(home.creative_work || '/play/')}>Play</a><a href={siteUrl('/about/')}>About</a><a href={siteUrl('/resume/')}>Resume</a><span>© {new Date().getFullYear()} Saawan Ebe</span></footer>}
 </body>
 </html>

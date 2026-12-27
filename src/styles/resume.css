@@ -1,0 +1,79 @@
+/* Resume — Figma frame 5761:840. A fluid three-column editorial grid. */
+@font-face {
+  font-family: 'Didact Gothic';
+  src: url('../assets/fonts/DidactGothic-Regular.ttf') format('truetype');
+  font-style: normal; font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: 'Jost';
+  src: url('../assets/fonts/Jost-Medium.ttf') format('truetype');
+  font-style: normal; font-weight: 500; font-display: swap;
+}
+.resume-page {
+  --fg: #2b2b2b;
+  --muted: #686868;
+  --resume-gutter: clamp(24px, 4vw, 32px);
+  --resume-left: max(var(--resume-gutter), calc((100vw - 996px) / 2));
+  font: 400 18px/1.6 'Didact Gothic', Arial, sans-serif;
+  color: var(--fg);
+  min-height: 100svh;
+  display: flex; flex-direction: column;
+}
+.resume-page .shell {
+  width: min(1024px, calc(100% - var(--resume-left) - var(--resume-gutter)));
+  margin-left: var(--resume-left); margin-right: auto;
+}
+.resume-page .resume-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding-top: 93px; margin-bottom: 81px;
+}
+.resume-page .resume-wordmark { display: flex; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+.resume-page .resume-wordmark img { display: block; width: auto; height: auto; max-width: none; }
+.resume-page .resume-header nav { display: flex; gap: 32px; align-items: center; color: var(--muted); line-height: normal; }
+.resume-page a:hover, .resume-page a:focus-visible { color: #05a4d3; text-decoration: none; }
+.resume-page main { flex: 1; }
+.resume-page h1, .resume-page h2, .resume-page h3 {
+  font-family: 'Jost', 'Didact Gothic', sans-serif; font-weight: 500; letter-spacing: normal; line-height: 1.6;
+}
+.resume-page h1 { font-size: 32px; }
+.resume-page h2 { font-size: 24px; margin-bottom: 24px; }
+.resume-page h3 { font-size: 18px; color: #000; }
+.resume-title-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 20px; }
+.resume-download { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; font-size: 20px; color: var(--muted); }
+.resume-download img { flex: 0 0 auto; width: 31px; height: 23px; }
+.resume-section + .resume-section { margin-top: 28px; }
+.resume-entries { display: grid; gap: 20px; }
+.resume-entry { display: grid; grid-template-columns: minmax(0, 242fr) minmax(0, 501fr) minmax(0, 233fr); gap: 24px; align-items: start; }
+.resume-role p, .resume-dates { line-height: 1.6; margin: 0; }
+.resume-role { color: #000; min-width: 0; }
+.resume-dates { text-align: right; color: var(--muted); white-space: nowrap; }
+.resume-role ul { padding-left: 14px; margin: 7px 0 0; font-size: 16px; line-height: 1.6; color: #595959; }
+.resume-role li { padding-left: 0; }
+.resume-page .resume-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; color: var(--muted); padding: 80px 0 128px; }
+@media (max-width: 900px) {
+  .resume-page .resume-header { padding-top: 56px; margin-bottom: 56px; }
+  .resume-entry { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr) auto; gap: 18px; }
+  .resume-dates { font-size: 16px; }
+  .resume-page .resume-footer { padding-bottom: 64px; }
+}
+@media (max-width: 680px) {
+  .resume-page .shell { width: calc(100% - 48px); margin-inline: 24px; }
+  .resume-page .resume-header { padding-top: 40px; margin-bottom: 52px; gap: 12px; }
+  .resume-page .resume-wordmark { gap: 5px; }
+  .resume-page .resume-wordmark img:first-child { width: 106px; height: auto; }
+  .resume-page .resume-wordmark img:last-child { width: 52px; height: auto; }
+  .resume-page .resume-header nav { gap: 16px; font-size: 16px; }
+  .resume-page .resume-header nav span { display: none; }
+  .resume-page h1 { font-size: 28px; }
+  .resume-page h2 { font-size: 22px; margin-bottom: 20px; }
+  .resume-download { font-size: 16px; gap: 8px; }
+  .resume-download img { width: 24px; height: auto; }
+  .resume-title-row { margin-bottom: 28px; gap: 12px; }
+  .resume-entries { gap: 28px; }
+  .resume-entry { grid-template-columns: 1fr; gap: 2px; }
+  .resume-role { grid-row: 3; }
+  .resume-dates { grid-row: 2; text-align: left; font-size: 15px; }
+  .resume-role ul { margin-top: 8px; }
+  .resume-section + .resume-section { margin-top: 40px; }
+  .resume-page .resume-footer { padding: 56px 0 48px; font-size: 16px; }
+}

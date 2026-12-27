@@ -1,0 +1,39 @@
+{
+  "experience": [
+    {
+      "company": "Trimble",
+      "role": "Senior UX Designer",
+      "dates": "Apr 2024 – Present",
+      "highlights": [
+        "Led the redesign of the Workload Calendar, addressing usability issues and closing a competitive gap.",
+        "Established design standards and advocated for user-centered product decisions across teams."
+      ]
+    },
+    {
+      "company": "Struxhub",
+      "role": "Lead Product Designer",
+      "dates": "Sep 2022 – Mar 2024",
+      "highlights": [
+        "Established the company's design practice and design system as its sole designer.",
+        "Designed a QR-based credentialing experience that reduced authentication time by 35%."
+      ]
+    },
+    {
+      "company": "Fieldwire",
+      "role": "Senior Product Designer",
+      "dates": "Sep 2020 – Aug 2022",
+      "highlights": [
+        "Redesigned location management, resulting in a 90% increase in locations created.",
+        "Introduced drawing search, resulting in a 92% increase in keyword searches."
+      ]
+    },
+    { "company": "Nulab", "role": "Product Designer", "dates": "Oct 2016 – Sep 2020" },
+    { "company": "Bluecore", "role": "Product Designer", "dates": "Nov 2015 – Apr 2016" },
+    { "company": "Studio Saawan", "role": "Founder & Designer", "dates": "Feb 2008 – Oct 2016" }
+  ],
+  "education": [
+    { "institution": "School of Visual Arts", "degree": "MFA Design", "dates": "2013 – 2015" },
+    { "institution": "Wigan & Leigh College", "degree": "Postgraduate Diploma in Visual Communication", "dates": "2007 – 2009" },
+    { "institution": "BITS Pilani", "degree": "BE (Hons) Mechanical Engineering", "dates": "2003 – 2007" }
+  ]
+}

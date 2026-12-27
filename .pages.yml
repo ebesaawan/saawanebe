@@ -19,7 +19,7 @@ content:
     label: Introduction
   - name: resume
     type: string
-    label: Resume URL
+    label: Downloadable resume PDF URL
   - name: contact
     type: string
     label: Contact link
@@ -29,6 +29,50 @@ content:
   - name: creative_work
     type: string
     label: Creative work link
+- name: resume
+  label: Resume
+  type: file
+  path: content/resume.json
+  format: json
+  fields:
+  - name: experience
+    label: Experience
+    type: object
+    list: true
+    fields:
+    - name: company
+      type: string
+      label: Company
+      required: true
+    - name: role
+      type: string
+      label: Role
+      required: true
+    - name: dates
+      type: string
+      label: Dates
+      required: true
+    - name: highlights
+      type: string
+      label: Highlights
+      list: true
+  - name: education
+    label: Education
+    type: object
+    list: true
+    fields:
+    - name: institution
+      type: string
+      label: Institution
+      required: true
+    - name: degree
+      type: string
+      label: Degree
+      required: true
+    - name: dates
+      type: string
+      label: Dates
+      required: true
 - name: case-studies
   label: Case studies
   type: collection
