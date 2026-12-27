@@ -70,8 +70,7 @@
   .resume-page .resume-wordmark { gap: 5px; }
   .resume-page .resume-wordmark svg:first-child { width: 106px; height: auto; }
   .resume-page .resume-wordmark svg:last-child { width: 52px; height: auto; }
-  .resume-page .resume-header nav { gap: 16px; font-size: 16px; }
-  .resume-page .resume-header nav span { display: none; }
+  .resume-page .resume-header nav { gap: 16px; font-size: 16px; white-space: nowrap; }
   .resume-page h1 { font-size: 28px; }
   .resume-page h2 { font-size: 22px; margin-bottom: 20px; }
   .resume-download { font-size: 16px; gap: 8px; }
@@ -83,6 +82,12 @@
   .resume-dates { grid-row: 2; text-align: left; font-size: 15px; }
   .resume-role ul { margin-top: 8px; }
   .resume-page .resume-footer { padding: var(--resume-header-footer-gap) 0 48px; font-size: 16px; }
+}
+
+@media (max-width: 360px) {
+  .resume-page .resume-wordmark svg:first-child { width: 94px; }
+  .resume-page .resume-wordmark svg:last-child { width: 46px; }
+  .resume-page .resume-header nav { gap: 12px; }
 }
 
 /* Entrance: reveal SVG letters in the homepage's order, then the content.
