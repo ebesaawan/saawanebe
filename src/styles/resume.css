@@ -49,8 +49,9 @@
 .resume-role p, .resume-dates { line-height: 1.6; margin: 0; }
 .resume-role { color: #000; min-width: 0; }
 .resume-dates { text-align: right; color: var(--muted); white-space: nowrap; }
-.resume-role ul { padding-left: 14px; margin: 7px 0 0; font-size: 18px; line-height: 1.6; color: #595959; }
-.resume-role li { padding-left: 0; }
+.resume-role ul { padding-left: 17px; margin: 7px 0 0; font-size: 18px; line-height: 1.6; color: #595959; list-style: none; }
+.resume-role li { position: relative; padding-left: 0; }
+.resume-role li::before { content: ""; position: absolute; left: -17px; top: 13px; width: 9px; height: 2px; background: currentColor; }
 .resume-page .resume-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; color: var(--muted); padding: 80px 0 128px; }
 @media (max-width: 900px) {
   .resume-page .resume-header { padding-top: 56px; margin-bottom: 56px; }
